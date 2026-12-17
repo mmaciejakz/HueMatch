@@ -115,8 +115,7 @@ h1,h2{
     color:var(--tekst-ciemny)
 }
 
-.pole input[type="text"],
-.pole select{
+.pole input[type="text"]{
     padding: 10px 12px;
     border-radius: var(--promien-mala);
     border:1px solid var(--obwodka);
@@ -145,10 +144,11 @@ h1,h2{
 }
 
 .pole_podpowiedz{
-    font-size: 0.72rem;
-    font-weight: 600;
+    font-size: 0.7rem;
+    font-weight: 500;
     text-transform: none;
-    color: var(--tekst-ciemny);
+    letter-spacing: normal;
+    color: var(--tekst-szary);
     min-height: 14px;
 }
 
@@ -167,14 +167,6 @@ h1,h2{
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
-}
-
-.pole_podpowiedz{
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: none;
-    color:var(--tekst-szary);
-    letter-spacing: normal;
 }
 
 /* chip - wybor */
@@ -206,60 +198,9 @@ h1,h2{
     color: var(--bialy);
 }
 
-.pole--przelacznik{
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-}
-
 .pole--przycisk{
     justify-content: flex-end;
     align-items: flex-end;
-}
-
-/* przelacznik onoff */
-
-.przelacznik{
-    position: relative;
-    display: inline-block;
-    width: 46px;
-    height: 26px;
-    flex-shrink: 0;
-}
-
-.przelacznik input{
-    opacity: 0;
-    width: 0;
-    height: 0;
-}
-
-.przelacznik_suwak{
-    position: absolute;
-    inset: 0;
-    background: #c9c9c9;
-    border-radius: 999px;
-    cursor:pointer;
-    transition: background 0.2s ease;
-}
-
-.przelacznik_suwak::before{
-    content: "";
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    left: 3px;
-    top: 3px;
-    background: var(--bialy);
-    border-radius: 50%;
-    transition: transform 0.2s ease;
-}
-
-.przelacznik input:checked +.przelacznik_suwak{
-    background: var(--zielony-ciemny);
-}
-
-.przelacznik input:checked +.przelacznik_suwak::before{
-    transform: translateX(20px);
 }
 
 /* przyciski */
@@ -356,20 +297,6 @@ h1,h2{
   margin: 0;
 }
 
-.baner-ostrzezenia {
-  background: #fff4e2;
-  border: 1px solid #f0c36d;
-  color: #7a4d00;
-  border-radius: 12px;
-  padding: 10px 16px;
-  margin-bottom: 16px;
-}
-
-.baner-ostrzezenia p {
-  margin: 4px 0;
-  font-size: 0.82rem;
-}
-
 /* Pigułki przypominające dokładne filtry, o jakie poprosił użytkownik */
 .pigulki-filtrow {
   display: flex;
@@ -396,22 +323,6 @@ h1,h2{
   border-radius: 50%;
   display: inline-block;
   border: 1px solid rgba(0, 0, 0, 0.15);
-}
-
-.statystyki-generowania {
-  font-size: 0.78rem;
-  color: var(--tekst-szary);
-  margin: 0 0 18px;
-}
-
-.sekcja-wynikow_notka {
-  background: #fff4e5;
-  border: 1px solid #f0cf9a;
-  color: #7a5320;
-  font-size: 0.85rem;
-  padding: 10px 14px;
-  border-radius: var(--promien-mala);
-  margin: 0 0 18px;
 }
 
 .siatka-palet {
@@ -482,14 +393,6 @@ h1,h2{
   padding: 12px 14px 14px;
 }
 
-.karta-palety_gorna-linia {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
 .karta-palety_opis {
   margin: 0;
   font-size: 0.85rem;
@@ -497,46 +400,128 @@ h1,h2{
   text-transform: capitalize;
 }
 
-.karta-palety_dopasowanie {
-  flex-shrink: 0;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--zielony-ciemny);
-  white-space: nowrap;
+/* karta jest linkiem do podstrony palety */
+a.karta-palety {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.15s ease;
 }
 
-/* Rozbicie oceny na czynniki cząstkowe*/
-.karta-palety_wyniki-czastkowe {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+a.karta-palety:hover {
+  transform: translateY(-3px);
 }
 
-.wiersz-wyniku {
-  display: grid;
-  grid-template-columns: 56px 1fr 22px;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.66rem;
+/* logo i wyszukiwarka jako linki (na podstronach) */
+a.navbar_logo,
+a.navbar_search {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.navbar_search {
   color: var(--tekst-szary);
 }
 
-.pasek-wyniku {
-  height: 5px;
-  border-radius: 999px;
-  background: #dcdcdc;
+/* PODSTRONA PALETY (paleta.php) */
+.widok-palety {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.widok-palety_naglowek {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.widok-palety_naglowek h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.widok-palety_naglowek .powrot-glowna {
+  margin: 0;
+}
+
+.widok-palety_kolory {
+  display: flex;
+  background: var(--tlo-karty);
+  border-radius: var(--promien);
   overflow: hidden;
 }
 
-.pasek-wyniku i {
-  display: block;
-  height: 100%;
-  width: var(--wynik, 0%);
-  background: var(--zielony-ciemny);
+.widok-palety_kolumna {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
-.komunikat-brak-wynikow {
-  grid-column: 1 / -1;
+.widok-palety_swatch {
+  height: 340px;
+}
+
+.widok-palety_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  font-size: 0.8rem;
+  color: var(--tekst-szary);
+}
+
+.widok-palety_info b {
+  font-size: 1.05rem;
+  color: var(--tekst-ciemny);
+}
+
+.widok-palety_akcje {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: end;
+  margin-top: 24px;
+  padding: 24px;
+  background: var(--tlo-sekcji);
+  border-radius: var(--promien);
+}
+
+.widok-palety_udostepnij {
+  display: flex;
+  gap: 8px;
+}
+
+.widok-palety_udostepnij input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--promien-mala);
+  border: 1px solid var(--obwodka);
+  background: var(--bialy);
+  font-size: 0.9rem;
+}
+
+.widok-palety_akcje .pole {
+  min-width: 0;
+}
+
+.widok-palety_akcje form {
+  margin: 0;
+}
+
+.przycisk--jasny {
+  background: var(--bialy);
+  color: var(--tekst-ciemny);
+  border: 1px solid var(--obwodka);
+}
+
+.przycisk--jasny:hover {
+  border-color: var(--zielony-ciemny);
+}
+
+.komunikat-pusty {
   text-align: center;
   color: var(--tekst-szary);
   padding: 30px 0;
@@ -657,7 +642,26 @@ h1,h2{
   }
 
   .sekcja-popularne,
-  .sekcja-wynikow {
+  .sekcja-wynikow,
+  .widok-palety {
     padding: 24px;
+  }
+
+  /* na telefonie kolory palety jeden pod drugim */
+  .widok-palety_kolory {
+    flex-direction: column;
+  }
+
+  .widok-palety_kolumna {
+    flex-direction: row;
+  }
+
+  .widok-palety_swatch {
+    width: 45%;
+    height: 90px;
+  }
+
+  .widok-palety_akcje {
+    grid-template-columns: 1fr;
   }
 }

@@ -1,50 +1,37 @@
 // =====================================================================
-//  kolory.js - wspólne funkcje HueMatch
-//  1. Funkcje pomocnicze
-//  2. Konwersje kolorów (HEX <-> RGB <-> HSL)
-//  3. Ustawienia algorytmu (style i harmonie)
-//  4. Algorytm generowania palet
-//  5. Karta palety (używana na stronie głównej i w ulubionych)
+//  kolory.js - wspólne funkcje HueMatch (dołączamy go na każdej stronie)
 //
-//  Plik dołączamy na każdej stronie PRZED jej własnym skryptem.
+//  1. Drobne funkcje pomocnicze
+//  2. Zamiana zapisu koloru: HEX <-> RGB <-> HSL
+//  3. Kopiowanie koloru po kliknięciu
+//  4. Karta palety (ten sam wygląd na każdej stronie)
+//  5. Generator palet
 // =====================================================================
 
 
-// ---------- 1. Funkcje pomocnicze ----------
+// ---------- 1. Drobne funkcje pomocnicze ----------
 
-// losowa liczba całkowita z przedziału <min, max>
+// losowa liczba całkowita od min do max, np. losowa(1, 6) to rzut kostką
 function losowa(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// sprowadza odcień do zakresu 0-359 (np. 400 -> 40, -30 -> 330)
-function normalizujOdcien(h) {
-    h = h % 360;
-    if (h < 0) {
-        h = h + 360;
+// Odcień koloru to kąt na kole barw: od 0 do 359 stopni.
+// Po przejściu pełnego koła wracamy na początek, więc 370° to 10°, a -20° to 340°.
+function naKolo(kat) {
+    kat = kat % 360;
+    if (kat < 0) {
+        kat = kat + 360;
     }
-    return h;
+    return kat;
 }
 
-// sprawdza, czy tekst to poprawny kolor HEX: 6 znaków 0-9 / A-F, z "#" albo bez
+// Czy tekst jest poprawnym kolorem HEX? Wzór: opcjonalny "#" i dokładnie 6 znaków 0-9 / A-F.
 function czyPoprawnyHex(tekst) {
-    tekst = tekst.trim();
-    if (tekst.charAt(0) == "#") {
-        tekst = tekst.substring(1);
-    }
-    if (tekst.length != 6) {
-        return false;
-    }
-    const dozwolone = "0123456789ABCDEF";
-    for (let i = 0; i < tekst.length; i++) {
-        if (dozwolone.indexOf(tekst.charAt(i).toUpperCase()) == -1) {
-            return false;
-        }
-    }
-    return true;
+    return /^#?[0-9A-Fa-f]{6}$/.test(tekst.trim());
 }
 
-// zamienia dowolny poprawny zapis na "#RRGGBB" (wielkie litery)
+// "3a7bd5" -> "#3A7BD5" (zawsze z "#" i wielkimi literami)
 function ujednolicHex(tekst) {
     tekst = tekst.trim().toUpperCase();
     if (tekst.charAt(0) != "#") {
@@ -53,29 +40,38 @@ function ujednolicHex(tekst) {
     return tekst;
 }
 
+// poprawna odmiana: 2, 3, 4 "kolory", ale 5 "kolorów"
+function slowoKolory(liczba) {
+    if (liczba < 5) {
+        return liczba + " kolory";
+    }
+    return liczba + " kolorów";
+}
 
-// ---------- 2. Konwersje kolorów ----------
-// Algorytm pracuje w HSL: h = odcień (0-360, miejsce na kole kolorów),
-// s = nasycenie (0-100), l = jasność (0-100).
-// Przesuwając h po kole, dostajemy kolory, które do siebie pasują.
+
+// ---------- 2. Zamiana zapisu koloru ----------
+// HEX  - zapis używany w CSS, np. #3A7BD5
+// RGB  - ile czerwonego, zielonego i niebieskiego światła (każde 0-255)
+// HSL  - odcień (miejsce na kole barw 0-359), nasycenie (0-100) i jasność (0-100).
+//        Na HSL najłatwiej liczyć pasujące kolory, więc generator pracuje właśnie na nim.
+
+// "#3A7BD5" -> { r: 58, g: 123, b: 213 }
+// Każda para znaków to jedna liczba zapisana szesnastkowo.
+function hexNaRgb(hex) {
+    return {
+        r: parseInt(hex.substring(1, 3), 16),
+        g: parseInt(hex.substring(3, 5), 16),
+        b: parseInt(hex.substring(5, 7), 16)
+    };
+}
 
 // liczba 0-255 -> dwa znaki szesnastkowe, np. 10 -> "0A"
 function liczbaNaHex(liczba) {
     let tekst = Math.round(liczba).toString(16).toUpperCase();
-    if (tekst.length < 2) {
+    if (tekst.length == 1) {
         tekst = "0" + tekst;
     }
     return tekst;
-}
-
-// "#3A7BD5" -> { r: 58, g: 123, b: 213 }
-function hexNaRgb(hex) {
-    hex = hex.replace("#", "");
-    return {
-        r: parseInt(hex.substring(0, 2), 16),
-        g: parseInt(hex.substring(2, 4), 16),
-        b: parseInt(hex.substring(4, 6), 16)
-    };
 }
 
 // 58, 123, 213 -> "#3A7BD5"
@@ -83,7 +79,7 @@ function rgbNaHex(r, g, b) {
     return "#" + liczbaNaHex(r) + liczbaNaHex(g) + liczbaNaHex(b);
 }
 
-// "#3A7BD5" -> { h: 215, s: 65, l: 53 }
+// "#3A7BD5" -> { h: 215, s: 65, l: 53 }  (standardowy wzór na zamianę RGB na HSL)
 function hexNaHsl(hex) {
     const rgb = hexNaRgb(hex);
     const r = rgb.r / 255;
@@ -94,15 +90,18 @@ function hexNaHsl(hex) {
     const min = Math.min(r, g, b);
     const roznica = max - min;
 
+    // jasność = średnia najmocniejszej i najsłabszej składowej
+    const l = (max + min) / 2;
     let h = 0;
     let s = 0;
-    const l = (max + min) / 2;
 
+    // gdy wszystkie składowe są równe, to kolor szary: nie ma odcienia ani nasycenia
     if (roznica != 0) {
         s = roznica / (1 - Math.abs(2 * l - 1));
 
+        // odcień zależy od tego, która składowa jest najmocniejsza
         if (max == r) {
-            h = 60 * (((g - b) / roznica) % 6);
+            h = 60 * ((g - b) / roznica);
         } else if (max == g) {
             h = 60 * ((b - r) / roznica + 2);
         } else {
@@ -111,269 +110,276 @@ function hexNaHsl(hex) {
     }
 
     return {
-        h: Math.round(normalizujOdcien(h)),
+        h: Math.round(naKolo(h)),
         s: Math.round(s * 100),
         l: Math.round(l * 100)
     };
 }
 
-// (215, 65, 53) -> "#3A7BD5"
+// (215, 65, 53) -> "#3A7BD5"  (standardowy wzór na zamianę HSL na RGB)
+// Koło barw dzielimy na 6 części po 60°. W każdej części inna składowa
+// (czerwona, zielona albo niebieska) jest najmocniejsza.
 function hslNaHex(h, s, l) {
-    h = normalizujOdcien(h);
+    h = naKolo(h);
     s = s / 100;
     l = l / 100;
 
-    const c = (1 - Math.abs(2 * l - 1)) * s;          // "siła" barwy
-    const x = c * (1 - Math.abs((h / 60) % 2 - 1));   // druga składowa
-    const m = l - c / 2;                               // dodatek jasności
+    const mocna = (1 - Math.abs(2 * l - 1)) * s;            // najmocniejsza składowa
+    const srednia = mocna * (1 - Math.abs((h / 60) % 2 - 1)); // składowa pośrednia
+    const dodatek = l - mocna / 2;                           // rozjaśnienie wszystkich trzech
 
     let r = 0;
     let g = 0;
     let b = 0;
 
     if (h < 60) {
-        r = c; g = x; b = 0;
+        r = mocna; g = srednia;
     } else if (h < 120) {
-        r = x; g = c; b = 0;
+        r = srednia; g = mocna;
     } else if (h < 180) {
-        r = 0; g = c; b = x;
+        g = mocna; b = srednia;
     } else if (h < 240) {
-        r = 0; g = x; b = c;
+        g = srednia; b = mocna;
     } else if (h < 300) {
-        r = x; g = 0; b = c;
+        r = srednia; b = mocna;
     } else {
-        r = c; g = 0; b = x;
+        r = mocna; b = srednia;
     }
 
-    return rgbNaHex((r + m) * 255, (g + m) * 255, (b + m) * 255);
+    return rgbNaHex((r + dodatek) * 255, (g + dodatek) * 255, (b + dodatek) * 255);
 }
 
-// Zwraca nazwę klasy CSS dla etykiety z kodem HEX, żeby była czytelna.
-// Jasne tło -> "ciemna" (ciemna plakietka z białym tekstem),
-// ciemne tło -> "jasna" (jasna plakietka z ciemnym tekstem).
-function kolorTekstuDlaTla(hex) {
+// Jak jasny wydaje się kolor ludzkiemu oku (0 = czarny, 255 = biały).
+// Oko najmocniej widzi zieleń, a najsłabiej niebieski, stąd różne mnożniki.
+function jasnoscDlaOka(hex) {
     const rgb = hexNaRgb(hex);
-    const jasnosc = (rgb.r * 299 + rgb.g * 587 + rgb.b * 114) / 1000; // 0-255
-    if (jasnosc > 170) {
-        return "ciemna";
+    return rgb.r * 0.299 + rgb.g * 0.587 + rgb.b * 0.114;
+}
+
+// Jakim kolorem pisać na danym tle, żeby napis był czytelny?
+// Na jasnym tle piszemy prawie czarnym, na ciemnym białym.
+function kolorNapisuNa(hex) {
+    if (jasnoscDlaOka(hex) > 160) {
+        return "#111111";
     }
-    return "jasna";
+    return "#FFFFFF";
 }
 
 
-// ---------- 3. Ustawienia algorytmu ----------
+// ---------- 3. Kopiowanie koloru po kliknięciu ----------
+// Każde pole koloru w serwisie ma onclick="kopiujKolor('#3A7BD5')".
 
-// Style palety: z jakiego zakresu losujemy nasycenie (s) i jasność (l)
+function kopiujKolor(hex) {
+    navigator.clipboard.writeText(hex);
+    pokazPowiadomienie("Skopiowano " + hex);
+}
+
+// Mały dymek na dole ekranu (element #powiadomienie jest w naglowek.php).
+// Pojawia się na 1,5 sekundy i znika.
+let zegarPowiadomienia;
+
+function pokazPowiadomienie(tekst) {
+    const dymek = document.getElementById("powiadomienie");
+    dymek.textContent = tekst;
+    dymek.classList.add("widoczne");
+
+    clearTimeout(zegarPowiadomienia); // gdy ktoś klika szybko, liczymy czas od nowa
+    zegarPowiadomienia = setTimeout(function () {
+        dymek.classList.remove("widoczne");
+    }, 1500);
+}
+
+
+// ---------- 4. Karta palety ----------
+// Palety w bazie i w adresie zapisujemy jako "2F4565-59A0A1-7B77B8".
+
+// "2F4565-59A0A1" -> ["#2F4565", "#59A0A1"]
+function kodNaKolory(kod) {
+    const czesci = kod.split("-");
+    const kolory = [];
+    for (let i = 0; i < czesci.length; i++) {
+        kolory.push("#" + czesci[i]);
+    }
+    return kolory;
+}
+
+// ["#2F4565", "#59A0A1"] -> "paleta.php?kolory=2F4565-59A0A1"
+function adresPalety(kolory) {
+    let kod = kolory[0].substring(1);          // substring(1) obcina "#"
+    for (let i = 1; i < kolory.length; i++) {
+        kod = kod + "-" + kolory[i].substring(1);
+    }
+    return "paleta.php?kolory=" + kod;
+}
+
+// Zwraca kod HTML jednej karty palety.
+//   kolory       - tablica kolorów HEX
+//   opis         - tekst pod kolorami
+//   pierwszyTwoj - true = na pierwszym kolorze pokaż plakietkę "Twój kolor"
+// Kliknięcie w kolor kopiuje jego HEX, kliknięcie w dolny pasek otwiera paletę.
+// Rozsuwanie koloru po najechaniu myszką robi sam CSS (style.css, "karta-palety_swatch").
+function htmlKartyPalety(kolory, opis, pierwszyTwoj) {
+    let html = `<div class="karta-palety"><div class="karta-palety_kolory">`;
+
+    for (let i = 0; i < kolory.length; i++) {
+        const kolor = kolory[i];
+        html += `<div class="karta-palety_swatch" style="background-color: ${kolor}; color: ${kolorNapisuNa(kolor)}"
+                      onclick="kopiujKolor('${kolor}')" title="Kliknij, aby skopiować">`;
+        if (i == 0 && pierwszyTwoj) {
+            html += `<span class="karta-palety_tag">Twój kolor</span>`;
+        }
+        html += `<span class="karta-palety_hex">${kolor.substring(1)}</span>`;
+        html += `</div>`;
+    }
+
+    html += `</div>`;
+    html += `<a class="karta-palety_info" href="${adresPalety(kolory)}">
+                 <span>${opis}</span><span class="karta-palety_otworz">Otwórz →</span>
+             </a>`;
+    html += `</div>`;
+    return html;
+}
+
+
+// ---------- 5. Generator palet ----------
+
+// Style: z jakiego zakresu losujemy nasycenie i jasność kolorów.
 const STYLE = {
-    dowolny:   { nazwa: "Dowolny",    sMin: 40, sMax: 80,  lMin: 25, lMax: 82 },
-    pastelowy: { nazwa: "Pastelowy",  sMin: 35, sMax: 65,  lMin: 68, lMax: 90 },
-    stonowany: { nazwa: "Stonowany",  sMin: 12, sMax: 35,  lMin: 22, lMax: 78 },
-    zywy:      { nazwa: "Żywy",       sMin: 80, sMax: 100, lMin: 42, lMax: 62 },
-    ciemny:    { nazwa: "Ciemny",     sMin: 30, sMax: 70,  lMin: 10, lMax: 42 }
+    pastelowy: { nazwa: "Pastelowy", nasycenieOd: 35, nasycenieDo: 65,  jasnoscOd: 68, jasnoscDo: 90 },
+    stonowany: { nazwa: "Stonowany", nasycenieOd: 12, nasycenieDo: 35,  jasnoscOd: 22, jasnoscDo: 78 },
+    zywy:      { nazwa: "Żywy",      nasycenieOd: 80, nasycenieDo: 100, jasnoscOd: 30, jasnoscDo: 70 },
+    ciemny:    { nazwa: "Ciemny",    nasycenieOd: 30, nasycenieDo: 70,  jasnoscOd: 10, jasnoscDo: 42 }
 };
 
-// Harmonie kolorów: o ile stopni na kole przesuwamy odcień kolejnych kolorów
-// względem koloru bazowego. Każda karta w wynikach dostaje INNĄ harmonię,
-// dlatego wyniki wyraźnie się od siebie różnią.
-// (4 przesunięcia, bo paleta ma maks. 5 kolorów = kolor bazowy + 4)
+// Styl "Dowolny" losuje dla każdej palety jeden z powyższych stylów.
+const NAZWY_STYLOW = ["pastelowy", "stonowany", "zywy", "ciemny"];
+
+// Harmonie: o ile stopni na kole barw przesunąć odcień kolejnych kolorów
+// względem koloru bazowego. Pierwsze przesunięcie (0) to sam kolor bazowy.
+// Każda karta w wynikach dostaje inną harmonię, więc wyniki są różne.
 const HARMONIE = [
-    { nazwa: "Analogiczna",      przesuniecia: [30, -30, 60, -60] },
-    { nazwa: "Komplementarna",   przesuniecia: [180, 0, 180, 0] },
-    { nazwa: "Triadyczna",       przesuniecia: [120, 240, 120, 240] },
-    { nazwa: "Rozszczepiona",    przesuniecia: [150, 210, 0, 180] },
-    { nazwa: "Kwadratowa",       przesuniecia: [90, 180, 270, 0] },
-    { nazwa: "Monochromatyczna", przesuniecia: [0, 0, 0, 0] }
+    { nazwa: "Analogiczna",      przesuniecia: [0, 30, -30, 60, -60] },   // sąsiedzi na kole
+    { nazwa: "Komplementarna",   przesuniecia: [0, 180, 0, 180, 0] },     // kolor naprzeciwko
+    { nazwa: "Triadyczna",       przesuniecia: [0, 120, 240, 120, 240] }, // trójkąt na kole
+    { nazwa: "Rozszczepiona",    przesuniecia: [0, 150, 210, 0, 180] },   // dwaj sąsiedzi koloru naprzeciwko
+    { nazwa: "Kwadratowa",       przesuniecia: [0, 90, 180, 270, 0] },    // kwadrat na kole
+    { nazwa: "Monochromatyczna", przesuniecia: [0, 0, 0, 0, 0] }          // jeden odcień, różne jasności
 ];
 
-// Temperatura barwy: ciepłe = róże, czerwienie, pomarańcze, żółcie;
-// zimne = turkusy, błękity, fiolety
-function pasujeDoTemperatury(h, temperatura) {
-    if (temperatura == "cieple") {
-        return h >= 320 || h <= 80;
+// Temperatura: środek strefy na kole barw. Kolory mogą odejść od środka najwyżej o 55°.
+//   ciepłe:  15° ± 55°  (od różu przez czerwień i pomarańcz do złotej żółci)
+//   zimne:  220° ± 55°  (od turkusu przez błękit do fioletu)
+const SRODEK_STREFY = { cieple: 15, zimne: 220 };
+const SZEROKOSC_STREFY = 55;
+
+// O ile stopni odcień jest oddalony od środka strefy (wynik od -180 do 180).
+function odlegloscOdSrodka(odcien, temperatura) {
+    let odleglosc = naKolo(odcien - SRODEK_STREFY[temperatura]);
+    if (odleglosc > 180) {
+        odleglosc = odleglosc - 360;   // np. 350° w prawo to tak naprawdę 10° w lewo
     }
-    if (temperatura == "zimne") {
-        return h >= 160 && h <= 280;
-    }
-    return true; // neutralne - każdy odcień pasuje
+    return odleglosc;
 }
 
-// losowy odcień bazowy z wybranej strefy temperatury
-function losowyOdcien(temperatura) {
-    if (temperatura == "cieple") {
-        return normalizujOdcien(20 + losowa(-40, 40));
+// Jeśli odcień wyszedł poza strefę temperatury, cofamy go na jej brzeg.
+function trzymajWStrefie(odcien, temperatura) {
+    let odleglosc = odlegloscOdSrodka(odcien, temperatura);
+    if (odleglosc > SZEROKOSC_STREFY) {
+        odleglosc = SZEROKOSC_STREFY;
     }
-    if (temperatura == "zimne") {
-        return 220 + losowa(-40, 40);
+    if (odleglosc < -SZEROKOSC_STREFY) {
+        odleglosc = -SZEROKOSC_STREFY;
     }
-    return losowa(0, 359);
+    return naKolo(SRODEK_STREFY[temperatura] + odleglosc);
 }
 
-
-// ---------- 4. Algorytm generowania palet ----------
-
-// Równo rozłożone jasności od lMin do lMax, np. dla 3 kolorów: 25, 53, 82.
-// Dzięki temu kolory w palecie zawsze różnią się jasnością (jest kontrast).
-function policzJasnosci(ilosc, styl) {
+// Jasności rozłożone równo od najciemniejszej do najjaśniejszej w danym stylu,
+// np. 3 kolory w stylu stonowanym: 22, 50, 78. Dzięki temu kolory w palecie
+// zawsze różnią się jasnością i jest między nimi kontrast.
+function rozlozJasnosci(ilosc, styl) {
     const jasnosci = [];
     if (ilosc == 1) {
-        jasnosci.push(Math.round((styl.lMin + styl.lMax) / 2));
+        jasnosci.push((styl.jasnoscOd + styl.jasnoscDo) / 2);
         return jasnosci;
     }
-    const krok = (styl.lMax - styl.lMin) / (ilosc - 1);
+    const krok = (styl.jasnoscDo - styl.jasnoscOd) / (ilosc - 1);
     for (let i = 0; i < ilosc; i++) {
-        jasnosci.push(Math.round(styl.lMin + krok * i));
+        jasnosci.push(styl.jasnoscOd + krok * i);
     }
     return jasnosci;
 }
 
-// miesza elementy tablicy w losowej kolejności
-function wymieszaj(tablica) {
-    for (let i = tablica.length - 1; i > 0; i--) {
-        const j = losowa(0, i);
-        const pomocnicza = tablica[i];
-        tablica[i] = tablica[j];
-        tablica[j] = pomocnicza;
-    }
-}
-
-// Tworzy jedną paletę (tablicę kodów HEX) według podanej harmonii.
-//   kolorUzytkownika - "#RRGGBB" albo "" (wtedy odcień bazowy jest losowy)
-//   rozmiar          - liczba kolorów 2-5
-//   nazwaStylu       - klucz z obiektu STYLE
+// Tworzy jedną paletę (tablicę kolorów HEX).
+//   kolorUzytkownika - "#RRGGBB" albo "" (gdy pusty, kolor bazowy jest losowy)
+//   rozmiar          - ile kolorów (2-5)
+//   styl             - jeden obiekt z STYLE
 //   temperatura      - "zimne", "neutralne" albo "cieple"
-//   harmonia         - jeden element tablicy HARMONIE
-function generujPalete(kolorUzytkownika, rozmiar, nazwaStylu, temperatura, harmonia) {
-    const styl = STYLE[nazwaStylu];
+//   harmonia         - jeden obiekt z HARMONIE
+function generujPalete(kolorUzytkownika, rozmiar, styl, temperatura, harmonia) {
     const paleta = [];
-    let odcienBazowy = losowyOdcien(temperatura);
-    let jasnosci;
 
-    if (kolorUzytkownika != "") {
-        // kolor użytkownika jest zawsze pierwszy i się nie zmienia
-        paleta.push(kolorUzytkownika);
-        const hsl = hexNaHsl(kolorUzytkownika);
-
-        // jeśli pasuje do temperatury, budujemy paletę wokół niego
-        if (pasujeDoTemperatury(hsl.h, temperatura)) {
-            odcienBazowy = hsl.h;
-        }
-        jasnosci = policzJasnosci(rozmiar - 1, styl);
-    } else {
-        jasnosci = policzJasnosci(rozmiar, styl);
+    // KROK 1: odcień bazowy, od którego liczymy resztę kolorów
+    let odcienBazowy = losowa(0, 359);
+    if (temperatura != "neutralne") {
+        odcienBazowy = SRODEK_STREFY[temperatura] + losowa(-20, 20);
     }
-    wymieszaj(jasnosci);
 
-    const start = paleta.length; // 1 gdy jest kolor użytkownika, 0 gdy nie ma
-
-    for (let i = start; i < rozmiar; i++) {
-        // pierwszy kolor (gdy brak koloru użytkownika) to sam odcień bazowy
-        let przesuniecie = 0;
-        if (i > 0) {
-            przesuniecie = harmonia.przesuniecia[i - 1];
+    // kolor użytkownika zawsze jest pierwszy i się nie zmienia;
+    // budujemy paletę wokół niego, jeśli pasuje do wybranej temperatury
+    if (kolorUzytkownika != "") {
+        paleta.push(kolorUzytkownika);
+        const odcienUzytkownika = hexNaHsl(kolorUzytkownika).h;
+        if (temperatura == "neutralne" ||
+            Math.abs(odlegloscOdSrodka(odcienUzytkownika, temperatura)) <= SZEROKOSC_STREFY) {
+            odcienBazowy = odcienUzytkownika;
         }
+    }
 
-        // przy wybranej temperaturze zmniejszamy rozrzut odcieni 3 razy,
-        // żeby kolory zostały w strefie ciepłej / zimnej
+    // KROK 2: jasności brakujących kolorów (od ciemnego do jasnego)
+    const start = paleta.length;   // 1, gdy jest kolor użytkownika, 0, gdy go nie ma
+    const jasnosci = rozlozJasnosci(rozmiar - start, styl);
+
+    // KROK 3: dokładamy brakujące kolory
+    for (let i = start; i < rozmiar; i++) {
+        let przesuniecie = harmonia.przesuniecia[i];
+
+        // przy temperaturze ciepłej/zimnej przesuwamy 3 razy mniej,
+        // żeby kolory zostały w swojej strefie koła
         if (temperatura != "neutralne") {
             przesuniecie = przesuniecie / 3;
         }
 
-        let h = normalizujOdcien(odcienBazowy + przesuniecie + losowa(-8, 8));
-
-        // jeśli mimo to odcień wypadł ze strefy, przesuwamy go w drugą stronę koła,
-        // a gdy i to nie pomoże - zostajemy przy odcieniu bazowym
-        if (!pasujeDoTemperatury(h, temperatura)) {
-            h = normalizujOdcien(odcienBazowy - przesuniecie);
-            if (!pasujeDoTemperatury(h, temperatura)) {
-                h = odcienBazowy;
-            }
+        // odcień = bazowy + przesunięcie z harmonii + odrobina losowości (±8°)
+        let odcien = odcienBazowy + przesuniecie + losowa(-8, 8);
+        if (temperatura != "neutralne") {
+            odcien = trzymajWStrefie(odcien, temperatura);
         }
 
-        const s = losowa(styl.sMin, styl.sMax);
-        const l = jasnosci[i - start];
+        const nasycenie = losowa(styl.nasycenieOd, styl.nasycenieDo);
+        const jasnosc = jasnosci[i - start];
 
-        paleta.push(hslNaHex(h, s, l));
+        paleta.push(hslNaHex(odcien, nasycenie, jasnosc));
     }
 
     return paleta;
 }
 
-// Główna funkcja wyszukiwania: zwraca tyle palet, ile jest harmonii (6).
-// Każdy wynik to obiekt { kolory: [...], opis: "..." }.
+// Główna funkcja wyszukiwarki: zwraca 6 palet, każdą w innej harmonii.
+// Każdy wynik to obiekt { kolory: [...], opis: "Triadyczna, Pastelowy" }.
 function wyszukajPalety(kolorUzytkownika, rozmiar, nazwaStylu, temperatura) {
     const wyniki = [];
 
     for (let i = 0; i < HARMONIE.length; i++) {
-        const harmonia = HARMONIE[i];
-        const kolory = generujPalete(kolorUzytkownika, rozmiar, nazwaStylu, temperatura, harmonia);
-
-        let opis = harmonia.nazwa;
-        if (nazwaStylu != "dowolny") {
-            opis = opis + ", " + STYLE[nazwaStylu].nazwa;
+        // "Dowolny" = dla każdej palety losujemy inny styl
+        let stylTejPalety = nazwaStylu;
+        if (nazwaStylu == "dowolny") {
+            stylTejPalety = NAZWY_STYLOW[losowa(0, NAZWY_STYLOW.length - 1)];
         }
+        const styl = STYLE[stylTejPalety];
 
-        wyniki.push({ kolory: kolory, opis: opis });
+        const kolory = generujPalete(kolorUzytkownika, rozmiar, styl, temperatura, HARMONIE[i]);
+        wyniki.push({ kolory: kolory, opis: HARMONIE[i].nazwa + ", " + styl.nazwa });
     }
 
     return wyniki;
-}
-
-
-// ---------- 5. Karta palety ----------
-
-// Adres podstrony palety budujemy z kolorów, np.
-// ["#2F4565", "#59A0A1"] -> "paleta.php?kolory=2F4565-59A0A1"
-function adresPalety(kolory) {
-    let kod = "";
-    for (let i = 0; i < kolory.length; i++) {
-        if (i > 0) {
-            kod = kod + "-";
-        }
-        kod = kod + kolory[i].replace("#", "").toUpperCase();
-    }
-    return "paleta.php?kolory=" + kod;
-}
-
-// Tworzy kartę palety jako link do jej podstrony.
-//   kolory         - tablica kodów HEX
-//   opis           - tekst pod kolorami
-//   pierwszyTwoj   - true = na pierwszym kolorze pokaż plakietkę "Your color"
-function utworzKartePalety(kolory, opis, pierwszyTwoj) {
-    const karta = document.createElement("a");
-    karta.className = "karta-palety";
-    karta.href = adresPalety(kolory);
-
-    const paskiKolorow = document.createElement("div");
-    paskiKolorow.className = "karta-palety_kolory";
-
-    for (let i = 0; i < kolory.length; i++) {
-        const swatch = document.createElement("div");
-        swatch.className = "karta-palety_swatch";
-        swatch.style.backgroundColor = kolory[i];
-
-        if (i == 0 && pierwszyTwoj) {
-            const tag = document.createElement("span");
-            tag.className = "karta-palety_tag-referencyjny";
-            tag.textContent = "Your color";
-            swatch.appendChild(tag);
-        }
-
-        const etykietaHex = document.createElement("span");
-        etykietaHex.className = "karta-palety_etykieta-hex " + kolorTekstuDlaTla(kolory[i]);
-        etykietaHex.textContent = kolory[i].toUpperCase();
-        swatch.appendChild(etykietaHex);
-
-        paskiKolorow.appendChild(swatch);
-    }
-
-    const info = document.createElement("div");
-    info.className = "karta-palety_info";
-    const tekst = document.createElement("p");
-    tekst.className = "karta-palety_opis";
-    tekst.textContent = opis;
-    info.appendChild(tekst);
-
-    karta.appendChild(paskiKolorow);
-    karta.appendChild(info);
-    return karta;
 }

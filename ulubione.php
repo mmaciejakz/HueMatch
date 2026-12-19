@@ -17,14 +17,10 @@ mysqli_stmt_bind_param($zapytanie, "i", $_SESSION["uzytkownik_id"]);
 mysqli_stmt_execute($zapytanie);
 mysqli_stmt_bind_result($zapytanie, $kod);
 
-// każda paleta zamieniana z "2F4565-59A0A1" na ["#2F4565", "#59A0A1"]
+// zbieramy kody palet, np. "2F4565-59A0A1"
 $palety = [];
 while (mysqli_stmt_fetch($zapytanie)) {
-    $kolory = explode("-", $kod);
-    for ($i = 0; $i < count($kolory); $i++) {
-        $kolory[$i] = "#" . $kolory[$i];
-    }
-    $palety[] = $kolory;
+    $palety[] = $kod;
 }
 mysqli_stmt_close($zapytanie);
 ?>
@@ -52,15 +48,16 @@ mysqli_stmt_close($zapytanie);
 
     <script src="kolory.js"></script>
     <script>
-        // karty rysujemy tą samą funkcją co na stronie głównej (kolory.js)
+        // kody ulubionych palet przekazane z PHP do JavaScriptu
         const ULUBIONE = <?= json_encode($palety) ?>;
-        const kontenerUlubionych = document.getElementById("kontenerUlubionych");
 
+        // karty rysujemy tą samą funkcją co na stronie głównej (kolory.js)
+        let html = "";
         for (let i = 0; i < ULUBIONE.length; i++) {
-            const liczba = ULUBIONE[i].length;
-            const opis = liczba + (liczba < 5 ? " kolory" : " kolorów");
-            kontenerUlubionych.appendChild(utworzKartePalety(ULUBIONE[i], opis, false));
+            const kolory = kodNaKolory(ULUBIONE[i]);
+            html += htmlKartyPalety(kolory, slowoKolory(kolory.length), false);
         }
+        document.getElementById("kontenerUlubionych").innerHTML = html;
     </script>
 </body>
 </html>

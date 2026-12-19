@@ -230,7 +230,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <p>Masz już konto? <a href="logowanie.php">Zaloguj się</a></p>
 
-        <a href="index.html" class="powrot-glowna">
+        <a href="index.php" class="powrot-glowna">
             ← Powrót do strony głównej
         </a>
     </main>

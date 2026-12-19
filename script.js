@@ -1,184 +1,127 @@
-// ---------- Elementy strony ----------
-const przyciskWyszukiwania = document.getElementById("przyciskWyszukiwania");
-const panelWyszukiwania = document.getElementById("panelWyszukiwania");
-const formularzFiltrow = document.getElementById("formularzFiltrow");
+// =====================================================================
+//  script.js - strona główna (index.php)
+//  Wspólne funkcje (kolory, karta palety, generator) są w kolory.js.
+// =====================================================================
 
-const poleKolorTekst = document.getElementById("kolorReferencyjny");
-const poleKolorPicker = document.getElementById("kolorReferencyjnyPicker");
+
+// ---------- 1. Palety z bazy: hero i "Popularne teraz" ----------
+
+let htmlHero = "";
+for (let i = 0; i < PALETY_HERO.length; i++) {
+    htmlHero += htmlKartyPalety(kodNaKolory(PALETY_HERO[i]), "", false);
+}
+document.getElementById("kontenerHero").innerHTML = htmlHero;
+
+let htmlPopularnych = "";
+for (let i = 0; i < PALETY_POPULARNE.length; i++) {
+    const paleta = PALETY_POPULARNE[i];
+    htmlPopularnych += htmlKartyPalety(kodNaKolory(paleta.kolory), paleta.opis, false);
+}
+document.getElementById("kontenerPopularnych").innerHTML = htmlPopularnych;
+
+
+// ---------- 2. Otwieranie panelu wyszukiwania ----------
+
+const panelWyszukiwania = document.getElementById("panelWyszukiwania");
+
+// kliknięcie "Wyszukaj palet…" w pasku pokazuje albo chowa panel
+document.getElementById("przyciskWyszukiwania").onclick = function () {
+    panelWyszukiwania.classList.toggle("ukryty");
+    return false; // to jest link - "return false" sprawia, że strona się nie przeładuje
+};
+
+// z podstron przychodzimy pod adres index.php#szukaj - wtedy panel od razu jest otwarty
+if (location.hash == "#szukaj") {
+    panelWyszukiwania.classList.remove("ukryty");
+}
+
+
+// ---------- 3. Pola formularza ----------
+
+const kolorTekst = document.getElementById("kolorTekst");
+const kolorPicker = document.getElementById("kolorPicker");
 const podpowiedzKoloru = document.getElementById("podpowiedzKoloru");
-const poleRozmiarPalety = document.getElementById("rozmiarPalety");
-const etykietaRozmiaruPalety = document.getElementById("etykietaRozmiaruPalety");
-const grupaStylu = document.getElementById("grupaStylu");
-const poleTemperatura = document.getElementById("temperatura");
+const rozmiarPalety = document.getElementById("rozmiarPalety");
+
+// wybór koloru w próbniku -> wpisujemy go do pola tekstowego
+kolorPicker.oninput = function () {
+    kolorTekst.value = kolorPicker.value.toUpperCase();
+    podpowiedzKoloru.textContent = "";
+};
+
+// wpisywanie koloru ręcznie -> sprawdzamy, czy jest poprawny
+kolorTekst.oninput = function () {
+    const tekst = kolorTekst.value.trim();
+
+    if (tekst == "") {
+        podpowiedzKoloru.textContent = "";
+    } else if (czyPoprawnyHex(tekst)) {
+        podpowiedzKoloru.textContent = "";
+        kolorPicker.value = ujednolicHex(tekst);
+    } else {
+        podpowiedzKoloru.textContent = "Podaj kolor w formacie #RRGGBB, np. #3A7BD5.";
+    }
+};
+
+// suwak rozmiaru -> napis "3 kolory" / "5 kolorów"
+rozmiarPalety.oninput = function () {
+    document.getElementById("etykietaRozmiaru").textContent = slowoKolory(rozmiarPalety.value);
+};
+
+
+// ---------- 4. Szukanie palet ----------
+
+const TEMPERATURY = ["zimne", "neutralne", "cieple"];        // pozycje suwaka 0, 1, 2
+const NAPISY_TEMPERATURY = ["Zimne", "Neutralne", "Ciepłe"];
+const NAPISY_STYLU = { dowolny: "Dowolny styl", pastelowy: "Pastelowy", stonowany: "Stonowany", zywy: "Żywy", ciemny: "Ciemny" };
 
 const sekcjaWynikow = document.getElementById("sekcjaWynikow");
 const kontenerWynikow = document.getElementById("kontenerWynikow");
 const pigulkiFiltrow = document.getElementById("pigulkiFiltrow");
-const przyciskWyczyscWyniki = document.getElementById("przyciskWyczyscWyniki");
-const kontenerPopularnych = document.getElementById("kontenerPopularnych");
 
-// pozycja suwaka temperatury (0, 1, 2) -> nazwa używana w algorytmie
-const NAZWY_TEMPERATURY = ["zimne", "neutralne", "cieple"];
-const OPISY_TEMPERATURY = ["Zimne", "Neutralne", "Ciepłe"];
+// kliknięcie "Zobaczmy →"
+document.getElementById("formularzFiltrow").onsubmit = function () {
 
-
-// ---------- Panel wyszukiwania ----------
-
-// pokazywanie / chowanie panelu
-przyciskWyszukiwania.addEventListener("click", function () {
-    panelWyszukiwania.classList.toggle("ukryty");
-});
-
-// link "index.html#szukaj" z podstron od razu otwiera panel
-if (window.location.hash == "#szukaj") {
-    panelWyszukiwania.classList.remove("ukryty");
-}
-
-// wybór koloru w pickerze -> wpisujemy go do pola tekstowego
-poleKolorPicker.addEventListener("input", function () {
-    poleKolorTekst.value = poleKolorPicker.value.toUpperCase();
-    podpowiedzKoloru.textContent = "";
-});
-
-// wpisywanie koloru w pole tekstowe -> sprawdzamy, czy jest poprawny
-poleKolorTekst.addEventListener("input", function () {
-    const tekst = poleKolorTekst.value.trim();
-
-    if (tekst == "" || czyPoprawnyHex(tekst)) {
-        podpowiedzKoloru.textContent = "";
-        podpowiedzKoloru.classList.remove("pole_podpowiedz--blad");
-        if (tekst != "") {
-            poleKolorPicker.value = ujednolicHex(tekst);
-        }
-    } else {
-        podpowiedzKoloru.textContent = "Podaj kolor w formacie #RRGGBB, np. #3A7BD5.";
-        podpowiedzKoloru.classList.add("pole_podpowiedz--blad");
+    // 1. odczytujemy filtry
+    let kolor = "";
+    if (czyPoprawnyHex(kolorTekst.value)) {
+        kolor = ujednolicHex(kolorTekst.value);
     }
-});
+    const rozmiar = parseInt(rozmiarPalety.value);
+    const styl = document.querySelector("input[name='styl']:checked").value;
+    const numerTemperatury = parseInt(document.getElementById("temperatura").value);
 
-// suwak rozmiaru -> liczba kolorów w etykiecie
-poleRozmiarPalety.addEventListener("input", function () {
-    etykietaRozmiaruPalety.textContent = poleRozmiarPalety.value;
-});
+    // 2. generujemy 6 palet (funkcja z kolory.js)
+    const wyniki = wyszukajPalety(kolor, rozmiar, styl, TEMPERATURY[numerTemperatury]);
 
-// chipy stylu - można wybrać tylko jeden
-grupaStylu.addEventListener("click", function (zdarzenie) {
-    const kliknietyChip = zdarzenie.target.closest(".chip");
-    if (!kliknietyChip) {
-        return;
-    }
-    const chipy = grupaStylu.querySelectorAll(".chip");
-    for (let i = 0; i < chipy.length; i++) {
-        chipy[i].classList.remove("aktywny");
-    }
-    kliknietyChip.classList.add("aktywny");
-});
-
-function pobierzWybranyStyl() {
-    const aktywny = grupaStylu.querySelector(".chip.aktywny");
-    return aktywny.dataset.value;
-}
-
-
-// ---------- Wyniki ----------
-
-// mała pigułka z nazwą filtra nad wynikami
-function utworzPigulkeFiltra(tekst, kolorKropki) {
-    const pigulka = document.createElement("span");
-    pigulka.className = "pigulka-filtra";
-    if (kolorKropki) {
-        const kropka = document.createElement("i");
-        kropka.className = "pigulka-filtra_kropka";
-        kropka.style.backgroundColor = kolorKropki;
-        pigulka.appendChild(kropka);
-    }
-    pigulka.appendChild(document.createTextNode(tekst));
-    return pigulka;
-}
-
-function pokazPigulkiFiltrow(kolor, rozmiar, styl, numerTemperatury) {
-    pigulkiFiltrow.innerHTML = "";
+    // 3. pigułki z wybranymi filtrami nad wynikami
+    let htmlPigulek = "";
     if (kolor != "") {
-        pigulkiFiltrow.appendChild(utworzPigulkeFiltra(kolor, kolor));
+        htmlPigulek += `<span class="pigulka-filtra"><i class="pigulka-filtra_kropka" style="background-color: ${kolor}"></i>${kolor}</span>`;
     }
-    pigulkiFiltrow.appendChild(utworzPigulkeFiltra(rozmiar + (rozmiar < 5 ? " kolory" : " kolorów")));
-    if (styl != "dowolny") {
-        pigulkiFiltrow.appendChild(utworzPigulkeFiltra(STYLE[styl].nazwa));
-    }
-    if (numerTemperatury != 1) {
-        pigulkiFiltrow.appendChild(utworzPigulkeFiltra(OPISY_TEMPERATURY[numerTemperatury]));
-    }
-}
+    htmlPigulek += `<span class="pigulka-filtra">${slowoKolory(rozmiar)}</span>`;
+    htmlPigulek += `<span class="pigulka-filtra">${NAPISY_STYLU[styl]}</span>`;
+    htmlPigulek += `<span class="pigulka-filtra">${NAPISY_TEMPERATURY[numerTemperatury]}</span>`;
+    pigulkiFiltrow.innerHTML = htmlPigulek;
 
-// kliknięcie "Zobaczmy ->"
-formularzFiltrow.addEventListener("submit", function (zdarzenie) {
-    zdarzenie.preventDefault();
-
-    // 1. odczyt filtrów (niepoprawny lub pusty kolor = brak koloru)
-    let kolor = poleKolorTekst.value.trim();
-    if (czyPoprawnyHex(kolor)) {
-        kolor = ujednolicHex(kolor);
-        poleKolorTekst.value = kolor;
-    } else {
-        kolor = "";
-    }
-    const rozmiar = parseInt(poleRozmiarPalety.value);
-    const styl = pobierzWybranyStyl();
-    const numerTemperatury = parseInt(poleTemperatura.value);
-
-    // 2. algorytm
-    const wyniki = wyszukajPalety(kolor, rozmiar, styl, NAZWY_TEMPERATURY[numerTemperatury]);
-
-    // 3. wyświetlenie
-    pokazPigulkiFiltrow(kolor, rozmiar, styl, numerTemperatury);
-
-    kontenerWynikow.innerHTML = "";
+    // 4. karty z wynikami
+    let htmlWynikow = "";
     for (let i = 0; i < wyniki.length; i++) {
-        const karta = utworzKartePalety(wyniki[i].kolory, wyniki[i].opis, kolor != "");
-        kontenerWynikow.appendChild(karta);
+        htmlWynikow += htmlKartyPalety(wyniki[i].kolory, wyniki[i].opis, kolor != "");
     }
+    kontenerWynikow.innerHTML = htmlWynikow;
 
+    // 5. pokazujemy wyniki i chowamy panel
     sekcjaWynikow.classList.remove("ukryty");
     panelWyszukiwania.classList.add("ukryty");
-    sekcjaWynikow.scrollIntoView({ behavior: "smooth" });
-});
+    sekcjaWynikow.scrollIntoView();
 
-// Clear results
-przyciskWyczyscWyniki.addEventListener("click", function () {
+    return false; // nie wysyłamy formularza na serwer, wszystko dzieje się na stronie
+};
+
+// "Wyczyść wyniki"
+document.getElementById("przyciskWyczysc").onclick = function () {
     kontenerWynikow.innerHTML = "";
     pigulkiFiltrow.innerHTML = "";
     sekcjaWynikow.classList.add("ukryty");
-});
-
-
-// ---------- Popular right now ----------
-// Przykładowe palety
-const POPULARNE_PALETY = [
-    { kolory: ["#4B3DF5", "#E3E0FD", "#1B2233"], opis: "Calm, nature, clean" },
-    { kolory: ["#155C3B", "#A9F5C9", "#FBF8E3"], opis: "Fresh, natural, clean" },
-    { kolory: ["#5C2A2A", "#F9D7DC", "#C96B74"], opis: "Warm, romantic, soft" },
-    { kolory: ["#161616", "#B3835A", "#5A3A24"], opis: "Earthy, professional" },
-    { kolory: ["#D1651B", "#ECDCCB", "#8D7A6B"], opis: "Warm, energetic, cozy" },
-    { kolory: ["#3F8C73", "#EEEEEE", "#7A5EA8"], opis: "Calm, modern, balanced" }
-];
-
-for (let i = 0; i < POPULARNE_PALETY.length; i++) {
-    const karta = utworzKartePalety(POPULARNE_PALETY[i].kolory, POPULARNE_PALETY[i].opis, false);
-    kontenerPopularnych.appendChild(karta);
-}
-
-
-// ---------- Link "Profil" w menu (nazwa zalogowanego użytkownika) ----------
-fetch("status_logowania.php")
-    .then(function (odpowiedz) {
-        return odpowiedz.json();
-    })
-    .then(function (dane) {
-        const linkProfilu = document.getElementById("linkProfilu");
-        if (dane.zalogowany) {
-            linkProfilu.textContent = dane.nazwa;
-            linkProfilu.href = "profil.php";
-        }
-    })
-    .catch(function () {
-    });
+};

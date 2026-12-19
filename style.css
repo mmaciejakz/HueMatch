@@ -176,7 +176,15 @@ h1,h2{
     gap: 8px;
 }
 
+/* chipy stylu: to zwykłe przyciski radio; samo kółko radia ukrywamy,
+   a wygląd "chipa" ma <span> obok niego */
+.chip-grupa input{
+    position: absolute;
+    opacity: 0;
+}
+
 .chip{
+    display: inline-block;
     border: 1px solid var(--obwodka);
     background: var(--bialy);
     color: var(--tekst-ciemny);
@@ -184,15 +192,17 @@ h1,h2{
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
+    text-transform: none;
+    letter-spacing: normal;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .chip:hover{
     border-color: var(--zielony-ciemny);
 }
 
-.chip.aktywny{
+/* zaznaczone radio -> chip obok niego robi się zielony */
+.chip-grupa input:checked + .chip{
     background: var(--zielony-ciemny);
     border-color: var(--zielony-ciemny);
     color: var(--bialy);
@@ -243,27 +253,40 @@ h1,h2{
 
 .hero {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
+  grid-template-columns: 1fr 1.1fr;
   gap: 40px;
   align-items: center;
   padding: 40px;
   background: var(--tlo-sekcji);
 }
 
-.hero_zdjecie {
-  aspect-ratio: 16 / 10;
-  background: var(--zielony-ciemny);
-  border-radius: var(--promien);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--bialy);
-  font-weight: 700;
-  letter-spacing: 2px;
+/* palety w hero: karty ułożone na siebie, lekko obrócone */
+.hero_palety {
+  position: relative;
+  height: 470px;
+}
+
+.hero_palety .karta-palety {
+  position: absolute;
+  width: 80%;
+  background: var(--bialy);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+  transition: transform 0.3s ease;
+}
+
+.hero_palety .karta-palety:nth-child(1) { top: 0;     left: 0;   transform: rotate(-4deg); }
+.hero_palety .karta-palety:nth-child(2) { top: 100px; right: 0;  transform: rotate(3deg); }
+.hero_palety .karta-palety:nth-child(3) { top: 200px; left: 5%;  transform: rotate(-1.5deg); }
+.hero_palety .karta-palety:nth-child(4) { top: 300px; right: 3%; transform: rotate(2deg); }
+
+/* najechana karta wychodzi na wierzch i się prostuje */
+.hero_palety .karta-palety:hover {
+  z-index: 10;
+  transform: rotate(0deg) scale(1.03);
 }
 
 .hero_tekst h1 {
-  font-size: 2rem;
+  font-size: 2.6rem;
   line-height: 1.15;
   margin: 0 0 16px;
 }
@@ -314,7 +337,6 @@ h1,h2{
   padding: 5px 12px;
   font-size: 0.74rem;
   font-weight: 600;
-  text-transform: capitalize;
 }
 
 .pigulka-filtra_kropka {
@@ -342,40 +364,47 @@ h1,h2{
   height: 130px;
 }
 
+/* ROZSUWANIE KOLORÓW: każdy kolor zajmuje 1 część szerokości (flex: 1),
+   a kolor pod myszką 3 części - przez to pozostałe same się zwężają */
 .karta-palety_swatch {
   position: relative;
   flex: 1;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 8px;
-}
-
-/* Etykieta z kodem HEX - kolor tekstu/tła dobierany w JS wg luminancji, */
-/* żeby zawsze był czytelny (kolorTekstuDlaTla) niezależnie od tła swatcha */
-.karta-palety_etykieta-hex {
-  font-size: 0.62rem;
-  font-weight: 700;
-  padding: 2px 5px;
-  border-radius: 4px;
-  white-space: nowrap;
-  max-width: calc(100% - 6px);
+  padding-bottom: 10px;
   overflow: hidden;
-  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: flex 0.35s ease;
 }
 
-.karta-palety_etykieta-hex.jasna {
-  color: #111114;
-  background: rgba(255, 255, 255, 0.72);
+.karta-palety_swatch:hover {
+  flex: 3;
 }
 
-.karta-palety_etykieta-hex.ciemna {
-  color: #ffffff;
-  background: rgba(0, 0, 0, 0.45);
+/* kod HEX widać dopiero po najechaniu na kolor (kolor napisu ustawia kolory.js) */
+.karta-palety_hex {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-/* Plakietka "Your color" nad kolorem referencyjnym użytkownika (1. slot) */
-.karta-palety_tag-referencyjny {
+.karta-palety_swatch:hover .karta-palety_hex {
+  opacity: 1;
+}
+
+/* na telefonie nie ma myszki, więc kody HEX widać od razu */
+@media (hover: none) {
+  .karta-palety_hex {
+    opacity: 1;
+    font-size: 0.6rem;
+  }
+}
+
+/* plakietka "Twój kolor" na pierwszym kolorze */
+.karta-palety_tag {
   position: absolute;
   top: 8px;
   left: 8px;
@@ -387,29 +416,52 @@ h1,h2{
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
   color: #111114;
+  white-space: nowrap;
 }
 
+/* dolny pasek karty: link do podstrony palety */
 .karta-palety_info {
-  padding: 12px 14px 14px;
-}
-
-.karta-palety_opis {
-  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
   font-size: 0.85rem;
   color: var(--tekst-szary);
-  text-transform: capitalize;
-}
-
-/* karta jest linkiem do podstrony palety */
-a.karta-palety {
-  display: block;
-  color: inherit;
   text-decoration: none;
-  transition: transform 0.15s ease;
 }
 
-a.karta-palety:hover {
-  transform: translateY(-3px);
+.karta-palety_otworz {
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--tekst-ciemny);
+}
+
+.karta-palety_info:hover .karta-palety_otworz {
+  color: var(--zielony-ciemny);
+  text-decoration: underline;
+}
+
+/* dymek "Skopiowano #XXXXXX" na dole ekranu */
+.powiadomienie {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 100;
+  transform: translate(-50%, 12px);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--tekst-ciemny);
+  color: var(--bialy);
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.powiadomienie.widoczne {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 /* logo i wyszukiwarka jako linki (na podstronach) */
@@ -457,6 +509,13 @@ a.navbar_search {
   flex: 1;
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  transition: flex 0.35s ease;
+}
+
+/* tak samo jak na kartach: kolor pod myszką się rozsuwa */
+.widok-palety_kolumna:hover {
+  flex: 1.8;
 }
 
 .widok-palety_swatch {
@@ -614,6 +673,177 @@ a.navbar_search {
 }
 
 
+/* MAKIETA STRONY (paleta.php)
+   Kolory --tlo, --tekst, --akcent, --dodatek wpisuje paleta.js.
+   Poniżej są tylko wartości zapasowe. */
+.makieta-sekcja {
+  margin-top: 48px;
+}
+
+.makieta-sekcja h2 {
+  margin: 0 0 6px;
+}
+
+.makieta-sekcja_opis {
+  margin: 0 0 20px;
+  color: var(--tekst-szary);
+}
+
+.makieta {
+  --tlo: #ffffff;
+  --tekst: #111111;
+  --akcent: #0d3b26;
+  --napis-na-akcencie: #ffffff;
+  --dodatek: #e6e6e6;
+  --napis-na-dodatku: #111111;
+
+  background: var(--tlo);
+  color: var(--tekst);
+  border: 1px solid var(--obwodka);
+  border-radius: var(--promien);
+  overflow: hidden;
+}
+
+.makieta_pasek {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--tekst);
+}
+
+.makieta_logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.makieta_linki {
+  margin-left: auto;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.makieta_przycisk {
+  display: inline-block;
+  padding: 10px 20px;
+  border: 2px solid var(--akcent);
+  border-radius: 999px;
+  background: var(--akcent);
+  color: var(--napis-na-akcencie);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.makieta_przycisk--obrys {
+  margin-left: 8px;
+  border-color: var(--tekst);
+  background: transparent;
+  color: var(--tekst);
+}
+
+.makieta_hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  padding: 48px 32px;
+}
+
+.makieta_hero h3 {
+  margin: 14px 0 12px;
+  font-size: 2.1rem;
+  line-height: 1.1;
+}
+
+.makieta_hero p {
+  max-width: 380px;
+  margin: 0 0 24px;
+  opacity: 0.8;
+}
+
+.makieta_etykieta {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--akcent);
+  color: var(--napis-na-akcencie);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* "obrazek" z prostych kształtów */
+.makieta_obraz {
+  position: relative;
+  height: 250px;
+  border-radius: var(--promien);
+  background: var(--dodatek);
+  overflow: hidden;
+}
+
+.makieta_kolo {
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--akcent);
+}
+
+.makieta_prostokat {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  width: 50%;
+  height: 38%;
+  border-radius: var(--promien-mala);
+  background: var(--tlo);
+}
+
+.makieta_karty {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 32px 40px;
+}
+
+.makieta_karta {
+  padding: 20px;
+  border: 1px solid var(--tekst);
+  border-radius: 12px;
+}
+
+.makieta_karta b {
+  opacity: 0.6;
+}
+
+.makieta_karta h4 {
+  margin: 10px 0 6px;
+  font-size: 1.05rem;
+}
+
+.makieta_karta p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.makieta_karta--wyrozniona {
+  border-color: var(--dodatek);
+  background: var(--dodatek);
+  color: var(--napis-na-dodatku);
+}
+
+.makieta_stopka {
+  padding: 18px 32px;
+  background: var(--tekst);
+  color: var(--tlo);
+  font-size: 0.8rem;
+}
+
+
 /* reponsywnosc */
 
 @media (max-width: 860px) {
@@ -639,6 +869,28 @@ a.navbar_search {
   .hero {
     grid-template-columns: 1fr;
     padding: 24px;
+  }
+
+  /* na telefonie palety w hero leżą zwyczajnie jedna pod drugą */
+  .hero_palety {
+    height: auto;
+    display: grid;
+    gap: 16px;
+  }
+
+  .hero_palety .karta-palety {
+    position: static;
+    width: 100%;
+    transform: none !important;
+  }
+
+  .makieta_hero,
+  .makieta_karty {
+    grid-template-columns: 1fr;
+  }
+
+  .makieta_linki {
+    display: none;
   }
 
   .sekcja-popularne,

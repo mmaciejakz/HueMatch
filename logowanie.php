@@ -36,7 +36,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $_SESSION["uzytkownik_id"] = $id;
                 $_SESSION["nazwa_uzytkownika"] = $nazwa;
 
-                header("Location: index.html");
+                header("Location: index.php");
                 exit;
             } else {
                 $komunikat = "Nieprawidłowe hasło.";
@@ -115,7 +115,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             Nie masz konta?
             <a href="rejestracja.php">Zarejestruj się</a>
         </p>
-        <a href="index.html" class="powrot-glowna">
+        <a href="index.php" class="powrot-glowna">
             ← Powrót do strony głównej
         </a>
     </main>

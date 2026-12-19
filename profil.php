@@ -22,7 +22,7 @@ if (!isset($_SESSION["uzytkownik_id"])) {
                 Wyloguj się
             </button>
         </form>
-        <a href="index.html" class="powrot-glowna">
+        <a href="index.php" class="powrot-glowna">
             ← Powrót do strony głównej
         </a>
     </main>

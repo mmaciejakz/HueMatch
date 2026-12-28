@@ -121,3 +121,104 @@ body.ciemny {
 .pasek:nth-child(3) { height: 435px; }
 .pasek:nth-child(4) { height: 320px; }
 .pasek:nth-child(5) { height: 365px; }
+
+
+/* FORMULARZ */
+#szukaj {
+  border-bottom: 2px solid var(--tekst);
+}
+
+.szukaj {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 64px;
+}
+
+.glowna h2 {
+  margin: 0 0 14px;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -1px;
+}
+
+.szukaj p {
+  margin: 0;
+}
+
+.formularz {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px 40px;
+}
+
+.caly-wiersz {
+  grid-column: 1 / -1;
+}
+
+.nazwa-pola {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.wybor-koloru {
+  display: flex;
+}
+
+.wybor-koloru input {
+  height: 48px;
+  border: 2px solid var(--tekst);
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: inherit;
+  font-size: 18px;
+}
+
+#kolorTekst {
+  flex: 1;
+  min-width: 0;
+  padding: 0 14px;
+}
+
+#kolorPicker {
+  width: 56px;
+  margin-left: -2px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+#podpowiedzKoloru {
+  font-size: 15px;
+}
+
+.formularz input[type="range"] {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--akcent);
+}
+
+.opisy-suwaka {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+}
+
+.styl {
+  display: inline-block;
+  margin-right: 24px;
+  cursor: pointer;
+}
+
+.styl input {
+  width: 18px;
+  height: 18px;
+  margin: 0 6px 0 0;
+  vertical-align: -3px;
+  accent-color: var(--akcent);
+}
+
+.formularz .guzik {
+  align-self: end;
+  margin: 0;
+}

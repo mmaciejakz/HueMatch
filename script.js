@@ -4,9 +4,38 @@
 // =====================================================================
 
 
-// ---------- 1. Palety z bazy: hero i "Popularne teraz" ----------
 
 
+// ---------- 1. Paleta na hero strony ----------
+// Rysuje kolorowe pasy z podanej listy kolorów
+function pokazPaski(kolory) {
+    let html = "";
+    for (let i = 0; i < kolory.length; i++) {
+        const kolor = kolory[i];
+        html += `<div class="pasek" style="background: ${kolor}; color: ${kolorNapisuNa(kolor)}"
+                      onclick="kopiujKolor('${kolor}')">${kolor.substring(1)}</div>`;
+    }
+    document.getElementById("paski").innerHTML = html;
+}
+
+// Losuje nową paletę i pokazuje ją na pasach
+function losujPalete() {
+    const palety = wyszukajPalety("", 5, "dowolny", "neutralne"); // wyszkajPalety() z kolory.js
+    const numer = losowa(0, palety.length - 1); // losowa paleta funkcja z kolory.js
+    pokazPaski(palety[numer].kolory);
+}
+
+// kliknięcie przycisku losuje paletę
+document.getElementById("przyciskLosuj").onclick = losujPalete;
+
+// paleta widoczna zaraz po wejściu na stronę
+pokazPaski(["#1F4E5F", "#79A8A9", "#DCE8E4", "#F0B67F", "#D65F4C"]);
+
+
+
+
+
+// ---------- 2. Popularne teraz ----------
 // Pobiera z serwera listę popularnych palet i rysuje ją na stronie.
 // Uruchamiamy to po wejściu na stronę i po każdym kliknięciu serduszka (kolory.js).
 function pokazPopularne() {
@@ -23,22 +52,6 @@ function pokazPopularne() {
         });
 }
 pokazPopularne();
-
-
-// ---------- 2. Otwieranie panelu wyszukiwania ----------
-
-const panelWyszukiwania = document.getElementById("panelWyszukiwania");
-
-// kliknięcie "Wyszukaj palet…" w pasku pokazuje albo chowa panel
-document.getElementById("przyciskWyszukiwania").onclick = function () {
-    panelWyszukiwania.classList.toggle("ukryty");
-    return false; // to jest link - "return false" sprawia, że strona się nie przeładuje
-};
-
-// z podstron przychodzimy pod adres index.php#szukaj - wtedy panel od razu jest otwarty
-if (location.hash == "#szukaj") {
-    panelWyszukiwania.classList.remove("ukryty");
-}
 
 
 // ---------- 3. Pola formularza ----------
@@ -117,8 +130,7 @@ document.getElementById("formularzFiltrow").onsubmit = function () {
     kontenerWynikow.innerHTML = htmlWynikow;
 
     // 5. pokazujemy wyniki i chowamy panel
-    sekcjaWynikow.classList.remove("ukryty");
-    panelWyszukiwania.classList.add("ukryty");
+    sekcjaWynikow.classList.remove("ukryty");   
     sekcjaWynikow.scrollIntoView();
 
     return false; // nie wysyłamy formularza na serwer, wszystko dzieje się na stronie

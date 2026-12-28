@@ -1,4 +1,4 @@
-// Zamyka menu profilu, gdy ktoś kliknie poza nim (dołączane w naglowek.php).
+// Zamyka menu profilu, gdy ktoś kliknie poza nim 
 document.onclick = function (zdarzenie) {
     const menu = document.getElementById("menuProfilu");
 

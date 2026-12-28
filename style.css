@@ -628,6 +628,32 @@ a.navbar_search {
   padding: 30px 0;
 }
 
+/* PROFIL UŻYTKOWNIKA (profil.php) */
+.profil {
+  display: flex;            /* ludzik obok danych */
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 48px;
+}
+
+.profil_zdjecie {
+  flex: none;               /* kółko nie zwęża się na telefonie */
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;       /* kółko */
+  background: var(--tlo-sekcji) url("ludzik.svg") center / 58px no-repeat;
+}
+
+.profil h1 {
+  margin: 0 0 8px;
+}
+
+.profil p {
+  margin: 4px 0;
+  color: var(--tekst-szary);
+  overflow-wrap: anywhere;  /* długi e-mail łamie się na telefonie */
+}
+
 /* FORMULARZE LOGOWANIA I REJESTRACJI */
 .formularz-konto {
     max-width: 420px;

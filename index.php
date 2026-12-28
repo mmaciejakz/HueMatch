@@ -86,17 +86,19 @@ session_start();
     </section>
 
     <!-- Wyniki wyszukiwania -->
-    <section class="sekcja-wynikow ukryty" id="sekcjaWynikow">
-        <div class="sekcja-wynikow_naglowek">
-            <h2>Wyniki</h2>
-            <button type="button" id="przyciskWyczysc" class="przycisk przycisk--tekstowy">Wyczyść wyniki</button>
+    <section class="ukryty" id="sekcjaWynikow">
+        <div class="srodek">
+            <div class="sekcja-wynikow_naglowek">
+                <h2>Wyniki</h2>
+                <button type="button" id="przyciskWyczysc" class="guzik-tekst"><span class="strzalka">←</span> Wyczyść wyniki</button>
+            </div>
+            <div class="pigulki-filtrow" id="pigulkiFiltrow"></div>
+            <div class="siatka-palet" id="kontenerWynikow"></div>
         </div>
-        <div class="pigulki-filtrow" id="pigulkiFiltrow"></div>
-        <div class="siatka-palet" id="kontenerWynikow"></div>
     </section>
 
     <!-- Popularne teraz -->
-    <section class="sekcja-popularne" id="popularne">
+    <section class="srodek" id="popularne">
         <h2>Popularne teraz</h2>
         <div class="siatka-palet" id="kontenerPopularnych"></div>
     </section>

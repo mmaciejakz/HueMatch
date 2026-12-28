@@ -222,3 +222,82 @@ body.ciemny {
   align-self: end;
   margin: 0;
 }
+
+/* przycisk bez ramki, np. "Wyczyść wyniki" */
+.guzik-tekst {
+  padding: 8px 0;
+  border: none;
+  background: none;
+  color: var(--tekst);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guzik-tekst:hover {
+  color: var(--akcent);
+}
+
+.strzalka {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.guzik-tekst:hover .strzalka {
+  transform: translateX(-4px);
+}
+
+
+/* PALETY */
+.glowna .siatka-palet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 24px;
+  margin-top: 28px;
+}
+
+/* pierwsza popularna paleta jest większa */
+#kontenerPopularnych .karta-palety:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* pojedyncza karta */
+.glowna .karta-palety {
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border-radius: 0;
+}
+
+.glowna .karta-palety_kolory {
+  flex: 1;
+  min-height: 170px;
+}
+
+.glowna .karta-palety_info {
+  padding: 10px 0;
+  color: var(--tekst);
+  font-size: 16px;
+}
+
+.glowna .karta-palety_otworz {
+  color: var(--tekst);
+}
+
+.glowna .karta-palety_info:hover .karta-palety_otworz {
+  color: var(--akcent);
+}
+
+/* wybrane filtry nad wynikami */
+.glowna .pigulka-filtra {
+  border: 1px solid var(--tekst);
+  border-radius: 0;
+  background: none;
+  font-size: 15px;
+}
+
+#sekcjaWynikow {
+  background: var(--tlo-gora);
+}

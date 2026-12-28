@@ -15,7 +15,7 @@
     <nav class="navbar_links">
         <?php if (isset($_SESSION["uzytkownik_id"])): ?>
             <!-- menu rozwijane: <summary> widać zawsze, resztę dopiero po kliknięciu -->
-            <details class="menu-profilu">
+            <details class="menu-profilu" id="menuProfilu">
                 <summary>
                     <img src="ludzik.svg" alt="" class="ikona-profilu">
                     <?= htmlspecialchars($_SESSION["nazwa_uzytkownika"]) ?> ▾
@@ -26,11 +26,10 @@
                     <a href="wyloguj.php">Wyloguj się</a>
                 </div>
             </details>
+            <script src="menu.js"></script>
         <?php else: ?>
             <a href="logowanie.php">Zaloguj się</a>
         <?php endif; ?>
     </nav>
 </header>
-
-<!-- dymek "Skopiowano #XXXXXX" (pokazuje go funkcja pokazPowiadomienie w kolory.js) -->
 <div id="powiadomienie" class="powiadomienie"></div>

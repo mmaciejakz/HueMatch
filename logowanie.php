@@ -98,14 +98,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="pole">
                 <label for="haslo">Hasło</label>
-                <input
-                    type="password"
-                    id="haslo"
-                    name="haslo"
-                    autocomplete="current-password"
-                    class="<?= $rodzaj_komunikatu === "blad" ? "pole-blad" : "" ?>"
-                    required
-                >
+                <div class="pole-haslo">
+                    <input
+                        type="password"
+                        id="haslo"
+                        name="haslo"
+                        autocomplete="current-password"
+                        class="<?= $rodzaj_komunikatu === "blad" ? "pole-blad" : "" ?>"
+                        required
+                    >
+                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                </div>
             </div>
 
             <button type="submit" class="przycisk przycisk--glowny">
@@ -118,5 +121,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <a href="rejestracja.php">Zarejestruj się</a>
         </p>
     </main>
+
+    <script src="haslo.js"></script>
 </body>
 </html>

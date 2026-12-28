@@ -639,6 +639,36 @@ a.navbar_search {
     text-decoration: underline;
 }
 
+/* Oczko w polu hasła */
+.pole-haslo {
+    position: relative;
+}
+
+.pole-haslo input {
+    padding-right: 48px;    /* miejsce na oczko */
+}
+
+.oczko {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.oczko img {
+    display: block;
+    width: 20px;
+}
+
+/* przeglądarka Edge ma własne oczko - chowamy je, żeby nie było dwóch */
+.pole-haslo input::-ms-reveal {
+    display: none;
+}
+
 /* Pola logowania z błędem */
 .formularz-konto input.pole-blad {
     border: 1px solid #e05252;

@@ -192,16 +192,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="pole">
                 <label for="haslo">Hasło</label>
-                <input
-                    type="password"
-                    id="haslo"
-                    name="haslo"
-                    minlength="12"
-                    maxlength="128"
-                    autocomplete="new-password"
-                    required
-                    class="<?= in_array('haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
-                >
+                <div class="pole-haslo">
+                    <input
+                        type="password"
+                        id="haslo"
+                        name="haslo"
+                        minlength="12"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                        class="<?= in_array('haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
+                    >
+                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                </div>
                 <span class="pole_podpowiedz">
                     Minimum 12 znaków, wielka i mała litera,
                     cyfra oraz znak specjalny.
@@ -212,16 +215,19 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
             <div class="pole">
                 <label for="powtorz_haslo">Powtórz hasło</label>
-                <input
-                    type="password"
-                    id="powtorz_haslo"
-                    name="powtorz_haslo"
-                    minlength="12"
-                    maxlength="128"
-                    autocomplete="new-password"
-                    required
-                    class="<?= in_array('powtorz_haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
-                >
+                <div class="pole-haslo">
+                    <input
+                        type="password"
+                        id="powtorz_haslo"
+                        name="powtorz_haslo"
+                        minlength="12"
+                        maxlength="128"
+                        autocomplete="new-password"
+                        required
+                        class="<?= in_array('powtorz_haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
+                    >
+                    <button type="button" class="oczko" onclick="pokazHaslo('powtorz_haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                </div>
             </div>
 
             <br>
@@ -233,5 +239,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <p>Masz już konto? <a href="logowanie.php">Zaloguj się</a></p>
     </main>
+
+    <script src="haslo.js"></script>
 </body>
 </html>

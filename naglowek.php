@@ -13,6 +13,7 @@
     </a>
 
     <nav class="navbar_links">
+        <a href="stworz.php">Stwórz paletę</a>
         <?php if (isset($_SESSION["uzytkownik_id"])): ?>
             <!-- menu rozwijane: <summary> widać zawsze, resztę dopiero po kliknięciu -->
             <details class="menu-profilu" id="menuProfilu">
@@ -22,6 +23,7 @@
                 </summary>
                 <div class="menu-profilu_lista">
                     <a href="profil.php">Mój profil</a>
+                    <a href="moje_palety.php">Moje palety</a>
                     <a href="ulubione.php">Ulubione palety</a>
                     <a href="wyloguj.php">Wyloguj się</a>
                 </div>

@@ -6,11 +6,6 @@
 
 // ---------- 1. Palety z bazy: hero i "Popularne teraz" ----------
 
-let htmlHero = "";
-for (let i = 0; i < PALETY_HERO.length; i++) {
-    htmlHero += htmlKartyPalety(kodNaKolory(PALETY_HERO[i]), "", false);
-}
-document.getElementById("kontenerHero").innerHTML = htmlHero;
 
 // Pobiera z serwera listę popularnych palet i rysuje ją na stronie.
 // Uruchamiamy to po wejściu na stronę i po każdym kliknięciu serduszka (kolory.js).

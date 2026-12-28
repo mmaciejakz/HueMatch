@@ -1,23 +1,6 @@
 <?php
-// Strona główna. Palety w sekcji hero pobieramy tutaj z bazy (tabela favorites),
-// a "Popularne teraz" pobiera script.js z pliku popularne.php.
+// Strona główna
 session_start();
-require_once "db.php";
-require_once "przykladowe.php";
-
-// HERO: 4 losowe palety z ulubionych
-$wynik = mysqli_query($polaczenie, "SELECT colors FROM favorites GROUP BY colors ORDER BY RAND() LIMIT 4");
-$paletyHero = [];
-while ($wiersz = mysqli_fetch_assoc($wynik)) {
-    $paletyHero[] = $wiersz["colors"];
-}
-
-// brakujące miejsca (do 4) uzupełniamy przykładowymi paletami
-foreach ($przykladowePalety as $kod) {
-    if (count($paletyHero) < 4 && !in_array($kod, $paletyHero)) {
-        $paletyHero[] = $kod;
-    }
-}
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -26,11 +9,13 @@ foreach ($przykladowePalety as $kod) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HueMatch - Strona główna</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
+    <link rel="stylesheet" href="style-nowy.css">
 </head>
 <body>
 
     <?php include "naglowek.php"; ?>
-
+    <main class="glowna">
     <?php if (isset($_GET["konto"])): ?>
         <p class="konto-usuniete">Konto zostało usunięte.</p>
     <?php endif; ?>
@@ -79,14 +64,25 @@ foreach ($przykladowePalety as $kod) {
     </section>
 
     <!-- HERO -->
-    <section class="hero">
-        <div class="hero_tekst">
-            <h1>Kolory, które<br>do siebie pasują</h1>
-            <p>Znajdź paletę dla swojej marki, produktu albo interfejsu. Kliknij kolor, żeby skopiować jego HEX.</p>
-            <a href="#popularne" class="przycisk przycisk--glowny">Przeglądaj palety</a>
+    <section class="gora">
+        <div class="srodek">
+
+            <div>
+                <h1>Kolory, które do siebie pasują</h1>
+                <p>Znajdź paletę dla swojej strony, marki albo projektu. Kliknij kolor, żeby skopiować jego kod.</p>
+                <button type="button" class="guzik guzik--glowny" id="przyciskLosuj">Losuj paletę</button>
+                <a href="#szukaj" class="guzik">Dobierz do koloru</a>
+            </div>
+
+            <div class="paski" id="paski">
+                <div class="pasek" style="background: #1F4E5F; color: #FFFFFF">1F4E5F</div>
+                <div class="pasek" style="background: #79A8A9; color: #111111">79A8A9</div>
+                <div class="pasek" style="background: #DCE8E4; color: #111111">DCE8E4</div>
+                <div class="pasek" style="background: #F0B67F; color: #111111">F0B67F</div>
+                <div class="pasek" style="background: #D65F4C; color: #111111">D65F4C</div>
+            </div>
+
         </div>
-        <!-- tu JS wstawi palety z bazy -->
-        <div class="hero_palety" id="kontenerHero"></div>
     </section>
 
     <!-- Wyniki wyszukiwania -->
@@ -104,11 +100,9 @@ foreach ($przykladowePalety as $kod) {
         <h2>Popularne teraz</h2>
         <div class="siatka-palet" id="kontenerPopularnych"></div>
     </section>
+    
+    </main>
 
-    <script>
-        // palety z bazy przekazane z PHP do JavaScriptu
-        const PALETY_HERO = <?= json_encode($paletyHero) ?>;
-    </script>
     <?php include "moje_ulubione.php"; ?>
     <script src="kolory.js"></script>
     <script src="script.js"></script>

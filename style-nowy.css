@@ -1,0 +1,123 @@
+/* Kolory: wersja jasna */
+:root {
+  --tlo: #FFFFFF;
+  --tlo-gora: #F4F6F5;
+  --tekst: #1B211E;
+  --akcent: #1F6B4A;
+  --napis-na-akcencie: #FFFFFF;
+}
+
+/* Kolory: wersja ciemna */
+body.ciemny {
+  --tlo: #151917;
+  --tlo-gora: #1D2320;
+  --tekst: #EDF1EF;
+  --akcent: #6CC39A;
+  --napis-na-akcencie: #10231A;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* Środek strony głównej */
+.glowna {
+  background: var(--tlo);
+  color: var(--tekst);
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.glowna h1,
+.glowna h2 {
+  font-family: 'Darker Grotesque', Arial, sans-serif;
+  font-weight: 900;
+}
+
+
+
+/* GÓRA */
+.gora {
+  background: var(--tlo-gora);
+}
+
+.srodek {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 40px 72px;
+}
+
+.gora .srodek {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Napisy */
+.gora h1 {
+  margin: 0 0 24px;
+  font-size: 110px;
+  line-height: 0.82;
+  letter-spacing: -3px;
+}
+
+.gora p {
+  max-width: 440px;
+  margin: 0 0 28px;
+  font-size: 20px;
+}
+
+/* Przycisk */
+.guzik {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 11px 26px;
+  border: 2px solid var(--tekst);
+  background: transparent;
+  color: var(--tekst);
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.guzik--glowny {
+  background: var(--akcent);
+  color: var(--napis-na-akcencie);
+}
+
+/*Pasy*/
+.paski {
+  display: flex;
+  align-items: flex-start;
+  height: 480px;
+}
+
+.pasek {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-right: -2px;
+  padding-bottom: 16px;
+  border: 2px solid var(--tekst);
+  font-weight: 700;
+  cursor: pointer;
+  transition: flex 0.3s;
+}
+
+.pasek:hover {
+  flex: 1.5;
+}
+
+.pasek:nth-child(1) { height: 480px; }
+.pasek:nth-child(2) { height: 390px; }
+.pasek:nth-child(3) { height: 435px; }
+.pasek:nth-child(4) { height: 320px; }
+.pasek:nth-child(5) { height: 365px; }

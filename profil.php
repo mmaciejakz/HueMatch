@@ -35,6 +35,8 @@ mysqli_stmt_close($zapytanie);
 
 // 3. Na profilu pokazujemy tylko 3 pierwsze
 $ostatniePalety = array_slice($palety, 0, 3);
+
+$zleHaslo = isset($_GET["zle_haslo"]);
 ?>
 <!DOCTYPE html>
 <html lang="pl">
@@ -77,8 +79,32 @@ $ostatniePalety = array_slice($palety, 0, 3);
         <?php endif; ?>
 
         <div class="siatka-palet" id="kontenerPalet"></div>
+
+        <!-- usuwanie konta: rozwija się po kliknięciu, a po złym haśle jest od razu otwarte -->
+        <details class="usun-konto" id="usunKonto" <?= $zleHaslo ? "open" : "" ?>>
+            <summary>Usuń konto ▾</summary>
+
+            <form method="POST" action="usun_konto.php" class="formularz-konto">
+                <h3>Na pewno chcesz usunąć konto?</h3>
+
+                <?php if ($zleHaslo): ?>
+                    <p class="komunikat-konta blad">Nieprawidłowe hasło.</p>
+                <?php endif; ?>
+
+                <div class="pole">
+                    <label for="haslo">Wpisz hasło, żeby potwierdzić</label>
+                    <div class="pole-haslo">
+                        <input type="password" id="haslo" name="haslo" autocomplete="current-password" required>
+                        <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                    </div>
+                </div>
+
+                <button type="submit" class="przycisk przycisk--usun">Usuń konto na zawsze</button>
+            </form>
+        </details>
     </main>
 
+    <script src="haslo.js"></script>
     <script src="kolory.js"></script>
     <script>
         // kody palet przekazane z PHP do JavaScriptu

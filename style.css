@@ -654,6 +654,53 @@ a.navbar_search {
   overflow-wrap: anywhere;  /* długi e-mail łamie się na telefonie */
 }
 
+/* usuwanie konta na dole profilu */
+.usun-konto {
+  margin-top: 60px;
+}
+
+.usun-konto summary {
+  list-style: none;
+  width: fit-content;
+  color: var(--tekst-szary);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.usun-konto .formularz-konto {
+  margin: 16px 0 0;
+}
+
+.usun-konto h3 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.przycisk--usun {
+  background: #b3261e;
+  color: var(--bialy);
+}
+
+.przycisk--usun:hover {
+  background: #8c1d17;
+}
+
+/* komunikat o błędzie w formularzach */
+.komunikat-konta.blad {
+  color: #b3261e;
+  font-weight: 600;
+}
+
+/* napis na stronie głównej po usunięciu konta */
+.konto-usuniete {
+  margin: 0;
+  padding: 14px;
+  text-align: center;
+  font-weight: 600;
+  background: #dff3e4;
+  color: #17692f;
+}
+
 /* FORMULARZE LOGOWANIA I REJESTRACJI */
 .formularz-konto {
     max-width: 420px;

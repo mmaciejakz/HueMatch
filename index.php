@@ -57,6 +57,10 @@ if (count($paletyPopularne) == 0) {
 
     <?php include "naglowek.php"; ?>
 
+    <?php if (isset($_GET["konto"])): ?>
+        <p class="konto-usuniete">Konto zostało usunięte.</p>
+    <?php endif; ?>
+
     <!-- Panel wyszukiwania (domyślnie ukryty, otwiera go przycisk w pasku) -->
     <section class="panel-wyszukiwania ukryty" id="panelWyszukiwania">
         <form id="formularzFiltrow" class="panel-wyszukiwania_siatka">

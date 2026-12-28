@@ -462,6 +462,20 @@ h1,h2{
   white-space: nowrap;
 }
 
+/* autor i liczba polubień pod paletą (spolecznosc.php) */
+.autor-palety {
+  margin: 10px 14px 0;
+  font-size: 0.85rem;
+  color: var(--tekst-szary);
+  overflow-wrap: anywhere;
+}
+
+/* "Opublikuj" i "Usuń" obok siebie (moje_palety.php) */
+.przyciski-palety {
+  display: flex;
+  justify-content: space-between;
+}
+
 /* serduszko w prawym górnym rogu karty */
 .serduszko {
   position: absolute;

@@ -267,11 +267,13 @@ function kliknijSerduszko(kod) {
             if (wynik == "dodano") {
                 MOJE_ULUBIONE.push(kod);                              // dopisujemy do listy
                 zmienSerduszka(kod, "serce-pelne.svg");
+                zmienLiczniki(kod, 1);
                 pokazPowiadomienie("Dodano do ulubionych");
             }
             if (wynik == "usunieto") {
                 MOJE_ULUBIONE.splice(MOJE_ULUBIONE.indexOf(kod), 1);  // wykreślamy z listy
                 zmienSerduszka(kod, "serce.svg");
+                zmienLiczniki(kod, -1);
                 pokazPowiadomienie("Usunięto z ulubionych");
             }
 
@@ -287,6 +289,14 @@ function zmienSerduszka(kod, obrazek) {
     const serduszka = document.querySelectorAll(`[data-kod="${kod}"]`);
     for (let i = 0; i < serduszka.length; i++) {
         serduszka[i].src = obrazek;
+    }
+}
+
+// Zmienia liczbę polubień pod paletą na stronie spolecznosc.php (o 1 w górę albo w dół).
+function zmienLiczniki(kod, oIle) {
+    const liczniki = document.querySelectorAll(`[data-licznik="${kod}"]`);
+    for (let i = 0; i < liczniki.length; i++) {
+        liczniki[i].textContent = parseInt(liczniki[i].textContent) + oIle;
     }
 }
 

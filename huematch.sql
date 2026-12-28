@@ -76,6 +76,7 @@ CREATE TABLE `favorites` (
 
 --
 -- Struktura tabeli dla tabeli `my_palettes` (palety stworzone przez użytkownika)
+-- public: 0 = widzi ją tylko autor, 1 = widać ją w Społeczności
 --
 
 CREATE TABLE `my_palettes` (
@@ -83,6 +84,7 @@ CREATE TABLE `my_palettes` (
   `user_id` int(10) UNSIGNED NOT NULL,
   `name` varchar(50) NOT NULL,
   `colors` varchar(40) NOT NULL,
+  `public` tinyint(1) NOT NULL DEFAULT 0,
   PRIMARY KEY (`id`),
   FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_polish_ci;

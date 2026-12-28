@@ -21,15 +21,26 @@ if (isset($_POST["usun"])) {
     exit;
 }
 
-// 2. Pobieramy palety użytkownika, od najnowszej
-$zapytanie = mysqli_prepare($polaczenie, "SELECT id, name, colors FROM my_palettes WHERE user_id = ? ORDER BY id DESC");
+// 2. Kliknięto "Opublikuj" albo "Cofnij publikację": zamieniamy 0 na 1 albo 1 na 0
+if (isset($_POST["publikuj"])) {
+    $zapytanie = mysqli_prepare($polaczenie, "UPDATE my_palettes SET public = 1 - public WHERE id = ? AND user_id = ?");
+    mysqli_stmt_bind_param($zapytanie, "ii", $_POST["publikuj"], $idUzytkownika);
+    mysqli_stmt_execute($zapytanie);
+    mysqli_stmt_close($zapytanie);
+
+    header("Location: moje_palety.php");
+    exit;
+}
+
+// 3. Pobieramy palety użytkownika, od najnowszej
+$zapytanie = mysqli_prepare($polaczenie, "SELECT id, name, colors, public FROM my_palettes WHERE user_id = ? ORDER BY id DESC");
 mysqli_stmt_bind_param($zapytanie, "i", $idUzytkownika);
 mysqli_stmt_execute($zapytanie);
-mysqli_stmt_bind_result($zapytanie, $id, $nazwa, $kod);
+mysqli_stmt_bind_result($zapytanie, $id, $nazwa, $kod, $publiczna);
 
 $palety = [];
 while (mysqli_stmt_fetch($zapytanie)) {
-    $palety[] = ["id" => $id, "nazwa" => htmlspecialchars($nazwa), "kolory" => $kod];
+    $palety[] = ["id" => $id, "nazwa" => htmlspecialchars($nazwa), "kolory" => $kod, "publiczna" => $publiczna];
 }
 mysqli_stmt_close($zapytanie);
 ?>
@@ -64,16 +75,28 @@ mysqli_stmt_close($zapytanie);
         // palety użytkownika przekazane z PHP do JavaScriptu
         const MOJE_PALETY = <?= json_encode($palety) ?>;
 
-        // zwykła karta palety (kolory.js), a pod nią przycisk "Usuń"
+        // zwykła karta palety (kolory.js), a pod nią przyciski
         let html = "";
         for (let i = 0; i < MOJE_PALETY.length; i++) {
             const paleta = MOJE_PALETY[i];
+
+            let napis = "Opublikuj";
+            if (paleta.publiczna == 1) {
+                napis = "Cofnij publikację";
+            }
+
             html += `<div>
                          ${htmlKartyPalety(kodNaKolory(paleta.kolory), paleta.nazwa, false)}
-                         <form method="POST" action="moje_palety.php" onsubmit="return confirm('Usunąć tę paletę?')">
-                             <input type="hidden" name="usun" value="${paleta.id}">
-                             <button type="submit" class="przycisk przycisk--tekstowy">Usuń</button>
-                         </form>
+                         <div class="przyciski-palety">
+                             <form method="POST" action="moje_palety.php">
+                                 <input type="hidden" name="publikuj" value="${paleta.id}">
+                                 <button type="submit" class="przycisk przycisk--tekstowy">${napis}</button>
+                             </form>
+                             <form method="POST" action="moje_palety.php" onsubmit="return confirm('Usunąć tę paletę?')">
+                                 <input type="hidden" name="usun" value="${paleta.id}">
+                                 <button type="submit" class="przycisk przycisk--tekstowy">Usuń</button>
+                             </form>
+                         </div>
                      </div>`;
         }
         document.getElementById("kontenerMoich").innerHTML = html;

@@ -13,6 +13,7 @@
     </a>
 
     <nav class="navbar_links">
+        <a href="spolecznosc.php">Społeczność</a>
         <a href="stworz.php">Stwórz paletę</a>
         <?php if (isset($_SESSION["uzytkownik_id"])): ?>
             <!-- menu rozwijane: <summary> widać zawsze, resztę dopiero po kliknięciu -->

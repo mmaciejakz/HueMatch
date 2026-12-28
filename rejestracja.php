@@ -146,6 +146,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <?php include "naglowek.php"; ?>
+
     <main class="formularz-konto">
         <h1>Dołącz do HueMatch</h1>
         <p>Utwórz swoje konto.</p>
@@ -229,10 +232,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </form>
 
         <p>Masz już konto? <a href="logowanie.php">Zaloguj się</a></p>
-
-        <a href="index.php" class="powrot-glowna">
-            ← Powrót do strony głównej
-        </a>
     </main>
 </body>
 </html>

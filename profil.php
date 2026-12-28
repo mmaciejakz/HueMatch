@@ -16,15 +16,14 @@ if (!isset($_SESSION["uzytkownik_id"])) {
 </head>
 <body>
 
+    <?php include "naglowek.php"; ?>
+
     <main class="formularz-konto">
         <form action="wyloguj.php" method="POST">
             <button type="submit" class="przycisk przycisk--glowny">
                 Wyloguj się
             </button>
         </form>
-        <a href="index.php" class="powrot-glowna">
-            ← Powrót do strony głównej
-        </a>
     </main>
 
 </body>

@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once "db.php";
@@ -64,6 +63,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <?php include "naglowek.php"; ?>
+
     <main class="formularz-konto">
 
         <h1>Witaj ponownie!</h1>
@@ -115,9 +117,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             Nie masz konta?
             <a href="rejestracja.php">Zarejestruj się</a>
         </p>
-        <a href="index.php" class="powrot-glowna">
-            ← Powrót do strony głównej
-        </a>
     </main>
 </body>
 </html>

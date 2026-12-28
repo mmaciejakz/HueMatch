@@ -85,6 +85,48 @@ h1,h2{
     color: var(--tekst-ciemny);
 }
 
+/* ludzik obok nazwy użytkownika */
+.ikona-profilu{
+    width: 16px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;             
+}
+
+/* menu rozwijane po kliknięciu w nazwę użytkownika */
+.menu-profilu{
+    position: relative;
+}
+
+.menu-profilu summary{
+    list-style: none;       /* chowa domyślny trójkącik */
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.menu-profilu_lista{
+    position: absolute;     /* lista leży nad stroną i jej nie przesuwa */
+    right: 0;
+    top: 34px;
+    z-index: 100;
+    min-width: 180px;
+    padding: 8px;
+    background: var(--bialy);
+    border: 1px solid var(--obwodka);
+    border-radius: var(--promien-mala);
+}
+
+.menu-profilu_lista a{
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--promien-mala);
+}
+
+.menu-profilu_lista a:hover{
+    background: var(--tlo-sekcji);
+}
+
 /* PANEL WYSZUKIWANIA */
 
 .panel-wyszukiwania{
@@ -902,7 +944,7 @@ a.navbar_search {
   .navbar_links {
     order: 3;
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-end;
   }
 
   .panel-wyszukiwania {

@@ -13,9 +13,19 @@
     </a>
 
     <nav class="navbar_links">
-        <a href="ulubione.php">Ulubione</a>
         <?php if (isset($_SESSION["uzytkownik_id"])): ?>
-            <a href="profil.php"><?= htmlspecialchars($_SESSION["nazwa_uzytkownika"]) ?></a>
+            <!-- menu rozwijane: <summary> widać zawsze, resztę dopiero po kliknięciu -->
+            <details class="menu-profilu">
+                <summary>
+                    <img src="ludzik.svg" alt="" class="ikona-profilu">
+                    <?= htmlspecialchars($_SESSION["nazwa_uzytkownika"]) ?> ▾
+                </summary>
+                <div class="menu-profilu_lista">
+                    <a href="profil.php">Mój profil</a>
+                    <a href="ulubione.php">Ulubione palety</a>
+                    <a href="wyloguj.php">Wyloguj się</a>
+                </div>
+            </details>
         <?php else: ?>
             <a href="logowanie.php">Zaloguj się</a>
         <?php endif; ?>

@@ -31,28 +31,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         $komunikat = "Podaj poprawny adres e-mail.";
         $bledne_pola[] = "email";
 
-    } elseif (strlen($haslo) < 12) {
-        $komunikat = "Hasło musi mieć co najmniej 12 znaków.";
+    } elseif (strlen($haslo) < 8) {
+        $komunikat = "Hasło musi mieć co najmniej 8 znaków.";
         $bledne_pola[] = "haslo";
 
     } elseif (strlen($haslo) > 128) {
         $komunikat = "Hasło może mieć maksymalnie 128 znaków.";
         $bledne_pola[] = "haslo";
 
-    } elseif (!preg_match('/[A-Z]/', $haslo)) {
-        $komunikat = "Hasło musi zawierać co najmniej jedną wielką literę (A-Z).";
-        $bledne_pola[] = "haslo";
-
-    } elseif (!preg_match('/[a-z]/', $haslo)) {
-        $komunikat = "Hasło musi zawierać co najmniej jedną małą literę (a-z).";
-        $bledne_pola[] = "haslo";
-
     } elseif (!preg_match('/[0-9]/', $haslo)) {
         $komunikat = "Hasło musi zawierać co najmniej jedną cyfrę.";
-        $bledne_pola[] = "haslo";
-
-    } elseif (!preg_match('/[^a-zA-Z0-9]/', $haslo)) {
-        $komunikat = "Hasło musi zawierać co najmniej jeden znak specjalny, np. ! @ # $.";
         $bledne_pola[] = "haslo";
 
     } elseif ($haslo !== $powtorz_haslo) {
@@ -196,8 +184,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     <input
                         type="password"
                         id="haslo"
+                        oninput="sprawdzHaslo()"
                         name="haslo"
-                        minlength="12"
+                        minlength="8"
                         maxlength="128"
                         autocomplete="new-password"
                         required
@@ -205,10 +194,10 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     >
                     <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
                 </div>
-                <span class="pole_podpowiedz">
-                    Minimum 12 znaków, wielka i mała litera,
-                    cyfra oraz znak specjalny.
-                </span>
+                <ul class="wymagania">
+                    <li id="wymaganieDlugosc">Minimum 8 znaków</li>
+                    <li id="wymaganieCyfra">Co najmniej jedna cyfra</li>
+                </ul>
             </div>
 
             <br>
@@ -220,7 +209,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         type="password"
                         id="powtorz_haslo"
                         name="powtorz_haslo"
-                        minlength="12"
+                        minlength="8"
                         maxlength="128"
                         autocomplete="new-password"
                         required

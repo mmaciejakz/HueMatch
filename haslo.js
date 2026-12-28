@@ -14,3 +14,24 @@ function pokazHaslo(id, oczko) {
         obrazek.src = "oko.svg";
     }
 }
+// Sprawdza wymagania podczas wpisywania hasła (rejestracja.php).
+// Klasa "spelnione" zmienia kolor z czerwonego na zielony (style.css).
+function sprawdzHaslo() {
+    const haslo = document.getElementById("haslo").value;
+    const dlugosc = document.getElementById("wymaganieDlugosc");
+    const cyfra = document.getElementById("wymaganieCyfra");
+
+    // czy hasło ma minimum 8 znaków?
+    if (haslo.length >= 8) {
+        dlugosc.classList.add("spelnione");
+    } else {
+        dlugosc.classList.remove("spelnione");
+    }
+
+    // czy w haśle jest cyfra od 0 do 9?
+    if (/[0-9]/.test(haslo)) {
+        cyfra.classList.add("spelnione");
+    } else {
+        cyfra.classList.remove("spelnione");
+    }
+}

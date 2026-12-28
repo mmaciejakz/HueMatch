@@ -402,6 +402,7 @@ h1,h2{
 }
 
 .karta-palety_kolory {
+  position: relative;       /* serduszko ustawia się względem tego pola */
   display: flex;
   height: 130px;
 }
@@ -459,6 +460,23 @@ h1,h2{
   background: rgba(255, 255, 255, 0.88);
   color: #111114;
   white-space: nowrap;
+}
+
+/* serduszko w prawym górnym rogu karty */
+.serduszko {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 7px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bialy);
+  cursor: pointer;
+}
+
+.serduszko img {
+  display: block;
+  width: 18px;
 }
 
 /* dolny pasek karty: link do podstrony palety */

@@ -12,12 +12,22 @@ for (let i = 0; i < PALETY_HERO.length; i++) {
 }
 document.getElementById("kontenerHero").innerHTML = htmlHero;
 
-let htmlPopularnych = "";
-for (let i = 0; i < PALETY_POPULARNE.length; i++) {
-    const paleta = PALETY_POPULARNE[i];
-    htmlPopularnych += htmlKartyPalety(kodNaKolory(paleta.kolory), paleta.opis, false);
+// Pobiera z serwera listę popularnych palet i rysuje ją na stronie.
+// Uruchamiamy to po wejściu na stronę i po każdym kliknięciu serduszka (kolory.js).
+function pokazPopularne() {
+    fetch("popularne.php")
+        .then(function (odpowiedz) {
+            return odpowiedz.json();
+        })
+        .then(function (palety) {
+            let html = "";
+            for (let i = 0; i < palety.length; i++) {
+                html += htmlKartyPalety(kodNaKolory(palety[i].kolory), palety[i].opis, false);
+            }
+            document.getElementById("kontenerPopularnych").innerHTML = html;
+        });
 }
-document.getElementById("kontenerPopularnych").innerHTML = htmlPopularnych;
+pokazPopularne();
 
 
 // ---------- 2. Otwieranie panelu wyszukiwania ----------

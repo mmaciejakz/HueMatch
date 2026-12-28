@@ -46,6 +46,7 @@ mysqli_stmt_close($zapytanie);
         <div class="siatka-palet" id="kontenerUlubionych"></div>
     </section>
 
+    <?php include "moje_ulubione.php"; ?>
     <script src="kolory.js"></script>
     <script>
         // kody ulubionych palet przekazane z PHP do JavaScriptu

@@ -1,19 +1,11 @@
 <?php
-// Strona główna. Palety w sekcji hero i w "Popularne teraz" pobieramy z bazy (tabela favorites).
+// Strona główna. Palety w sekcji hero pobieramy tutaj z bazy (tabela favorites),
+// a "Popularne teraz" pobiera script.js z pliku popularne.php.
 session_start();
 require_once "db.php";
+require_once "przykladowe.php";
 
-// Przykładowe palety - pokazujemy je, gdy w bazie nie ma jeszcze ulubionych palet.
-$przykladowePalety = [
-    "1F2A44-3E5C76-E7D7C1-C97B63-8C3B2E",
-    "0D3B26-2F6B4F-A8C686-F2E8CF-E0A458",
-    "2B1E3F-6C4F8C-D8B4E2-F7EEF2-E36F7A",
-    "112D32-254E58-88BDBC-E8E3D6-D96C3B",
-    "4B3DF5-E3E0FD-1B2233",
-    "155C3B-A9F5C9-FBF8E3"
-];
-
-// 1. HERO: 4 losowe palety z ulubionych
+// HERO: 4 losowe palety z ulubionych
 $wynik = mysqli_query($polaczenie, "SELECT colors FROM favorites GROUP BY colors ORDER BY RAND() LIMIT 4");
 $paletyHero = [];
 while ($wiersz = mysqli_fetch_assoc($wynik)) {
@@ -24,24 +16,6 @@ while ($wiersz = mysqli_fetch_assoc($wynik)) {
 foreach ($przykladowePalety as $kod) {
     if (count($paletyHero) < 4 && !in_array($kod, $paletyHero)) {
         $paletyHero[] = $kod;
-    }
-}
-
-// 2. POPULARNE TERAZ: 6 palet, które najwięcej osób dodało do ulubionych
-$wynik = mysqli_query(
-    $polaczenie,
-    "SELECT colors, COUNT(*) AS polubienia FROM favorites
-     GROUP BY colors ORDER BY polubienia DESC LIMIT 6"
-);
-$paletyPopularne = [];
-while ($wiersz = mysqli_fetch_assoc($wynik)) {
-    $paletyPopularne[] = ["kolory" => $wiersz["colors"], "opis" => "♥ " . $wiersz["polubienia"]];
-}
-
-// gdy nikt jeszcze nic nie polubił, pokazujemy przykłady
-if (count($paletyPopularne) == 0) {
-    foreach ($przykladowePalety as $kod) {
-        $paletyPopularne[] = ["kolory" => $kod, "opis" => "Przykładowa paleta"];
     }
 }
 ?>
@@ -134,8 +108,8 @@ if (count($paletyPopularne) == 0) {
     <script>
         // palety z bazy przekazane z PHP do JavaScriptu
         const PALETY_HERO = <?= json_encode($paletyHero) ?>;
-        const PALETY_POPULARNE = <?= json_encode($paletyPopularne, JSON_UNESCAPED_UNICODE) ?>;
     </script>
+    <?php include "moje_ulubione.php"; ?>
     <script src="kolory.js"></script>
     <script src="script.js"></script>
 </body>

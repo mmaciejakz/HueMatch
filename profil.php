@@ -105,6 +105,7 @@ $zleHaslo = isset($_GET["zle_haslo"]);
     </main>
 
     <script src="haslo.js"></script>
+    <?php include "moje_ulubione.php"; ?>
     <script src="kolory.js"></script>
     <script>
         // kody palet przekazane z PHP do JavaScriptu

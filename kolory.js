@@ -203,13 +203,13 @@ function kodNaKolory(kod) {
     return kolory;
 }
 
-// ["#2F4565", "#59A0A1"] -> "paleta.php?kolory=2F4565-59A0A1"
-function adresPalety(kolory) {
+// ["#2F4565", "#59A0A1"] -> "2F4565-59A0A1"
+function koloryNaKod(kolory) {
     let kod = kolory[0].substring(1);          // substring(1) obcina "#"
     for (let i = 1; i < kolory.length; i++) {
         kod = kod + "-" + kolory[i].substring(1);
     }
-    return "paleta.php?kolory=" + kod;
+    return kod;
 }
 
 // Zwraca kod HTML jednej karty palety.
@@ -219,6 +219,7 @@ function adresPalety(kolory) {
 // Kliknięcie w kolor kopiuje jego HEX, kliknięcie w dolny pasek otwiera paletę.
 // Rozsuwanie koloru po najechaniu myszką robi sam CSS (style.css, "karta-palety_swatch").
 function htmlKartyPalety(kolory, opis, pierwszyTwoj) {
+    const kod = koloryNaKod(kolory);
     let html = `<div class="karta-palety"><div class="karta-palety_kolory">`;
 
     for (let i = 0; i < kolory.length; i++) {
@@ -232,12 +233,61 @@ function htmlKartyPalety(kolory, opis, pierwszyTwoj) {
         html += `</div>`;
     }
 
+    // serduszko: pełne, gdy paleta jest w ulubionych, puste, gdy jej tam nie ma
+    let serce = "serce.svg";
+    if (MOJE_ULUBIONE.includes(kod)) {
+        serce = "serce-pelne.svg";
+    }
+    html += `<button type="button" class="serduszko" onclick="kliknijSerduszko('${kod}')" title="Dodaj lub usuń z ulubionych">
+                 <img src="${serce}" alt="Dodaj lub usuń z ulubionych" data-kod="${kod}">
+             </button>`;
+
     html += `</div>`;
-    html += `<a class="karta-palety_info" href="${adresPalety(kolory)}">
+    html += `<a class="karta-palety_info" href="paleta.php?kolory=${kod}">
                  <span>${opis}</span><span class="karta-palety_otworz">Otwórz →</span>
              </a>`;
     html += `</div>`;
     return html;
+}
+
+// Kliknięcie w serduszko: wysyłamy kod palety do polub.php, a on dodaje ją
+// do ulubionych albo usuwa i odpowiada, co zrobił. Strona się nie przeładowuje.
+function kliknijSerduszko(kod) {
+    const dane = new FormData();
+    dane.append("kolory", kod);
+
+    fetch("polub.php", { method: "POST", body: dane })
+        .then(function (odpowiedz) {
+            return odpowiedz.text();
+        })
+        .then(function (wynik) {
+            if (wynik == "zaloguj") {
+                location.href = "logowanie.php";
+            }
+            if (wynik == "dodano") {
+                MOJE_ULUBIONE.push(kod);                              // dopisujemy do listy
+                zmienSerduszka(kod, "serce-pelne.svg");
+                pokazPowiadomienie("Dodano do ulubionych");
+            }
+            if (wynik == "usunieto") {
+                MOJE_ULUBIONE.splice(MOJE_ULUBIONE.indexOf(kod), 1);  // wykreślamy z listy
+                zmienSerduszka(kod, "serce.svg");
+                pokazPowiadomienie("Usunięto z ulubionych");
+            }
+
+            // na stronie głównej odświeżamy "Popularne teraz"
+            if (document.getElementById("kontenerPopularnych")) {
+                pokazPopularne();
+            }
+        });
+}
+
+// Ta sama paleta może być na stronie dwa razy, więc zmieniamy wszystkie jej serduszka.
+function zmienSerduszka(kod, obrazek) {
+    const serduszka = document.querySelectorAll(`[data-kod="${kod}"]`);
+    for (let i = 0; i < serduszka.length; i++) {
+        serduszka[i].src = obrazek;
+    }
 }
 
 

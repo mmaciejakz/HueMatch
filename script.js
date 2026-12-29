@@ -21,7 +21,7 @@ function pokazPaski(kolory) {
 // Losuje nową paletę i pokazuje ją na pasach
 function losujPalete() {
     const palety = wyszukajPalety("", 5, "dowolny", "neutralne"); // wyszkajPalety() z kolory.js
-    const numer = losowa(0, palety.length - 1); // losowa paleta funkcja z kolory.js
+    const numer = losowa(0, palety.length - 1); // losowa funkcja z kolory.js
     pokazPaski(palety[numer].kolory);
 }
 
@@ -32,14 +32,31 @@ document.getElementById("przyciskLosuj").onclick = losujPalete;
 pokazPaski(["#1F4E5F", "#79A8A9", "#DCE8E4", "#F0B67F", "#D65F4C"]);
 
 
-
-
-
 // ---------- 2. Popularne teraz ----------
 // Pobiera z serwera listę popularnych palet i rysuje ją na stronie.
+
+
+let ilePopularnych = 6; // ile palet pobierać z serwera
+
+// kliknięcie przycisku pokazuje 6 kolejnych palet
+document.getElementById("przyciskWiecej").onclick = function () {
+    ilePopularnych = ilePopularnych + 6;
+    pokazPopularne();
+    document.getElementById("przyciskWiecej").classList.add("ukryty");
+    document.getElementById("przyciskMniej").classList.remove("ukryty");
+};
+
+document.getElementById("przyciskMniej").onclick = function () {
+    ilePopularnych = 6;
+    pokazPopularne();
+    document.getElementById("przyciskWiecej").classList.remove("ukryty");
+    document.getElementById("przyciskMniej").classList.add("ukryty");
+        document.getElementById("popularne").scrollIntoView();
+}
+
 // Uruchamiamy to po wejściu na stronę i po każdym kliknięciu serduszka (kolory.js).
 function pokazPopularne() {
-    fetch("popularne.php")
+    fetch("popularne.php?ile=" + ilePopularnych)
         .then(function (odpowiedz) {
             return odpowiedz.json();
         })

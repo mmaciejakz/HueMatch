@@ -3,12 +3,13 @@
 // Pobiera je funkcja pokazPopularne ze script.js.
 require_once "db.php";
 require_once "przykladowe.php";
+$ile = (int)($_GET["ile"] ?? 6);
 
 // 1. Palety z ulubionych: liczymy polubienia i ustawiamy od największej liczby
 $wynik = mysqli_query(
     $polaczenie,
     "SELECT colors, COUNT(*) AS polubienia FROM favorites
-     GROUP BY colors ORDER BY polubienia DESC, MIN(id) LIMIT 6"
+     GROUP BY colors ORDER BY polubienia DESC, MIN(id) LIMIT $ile"
 );
 $palety = [];
 $kody = [];
@@ -17,9 +18,9 @@ while ($wiersz = mysqli_fetch_assoc($wynik)) {
     $kody[] = $wiersz["colors"];
 }
 
-// 2. Wolne miejsca (do 6) uzupełniamy przykładowymi paletami
+// 2. Wolne miejsca (do $ile) uzupełniamy przykładowymi paletami
 foreach ($przykladowePalety as $kod) {
-    if (count($palety) < 6 && !in_array($kod, $kody)) {
+    if (count($palety) < $ile && !in_array($kod, $kody)) {
         $palety[] = ["kolory" => $kod, "opis" => "Przykładowa paleta"];
     }
 }

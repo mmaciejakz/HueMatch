@@ -301,3 +301,13 @@ body.ciemny {
 #sekcjaWynikow {
   background: var(--tlo-gora);
 }
+
+/* przycisk "Zobacz więcej palet" */
+.wiecej {
+  margin-top: 48px;
+  text-align: center;
+}
+
+.wiecej .guzik {
+  margin: 0;
+}

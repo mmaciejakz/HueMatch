@@ -58,7 +58,7 @@ session_start();
                 </div>
 
                 <div>
-                    <label class="nazwa-pola" for="rozmiarPalety">Ile kolorów: <span id="etykietaRozmiaru">3 kolory</span></label>
+                    <label class="nazwa-pola" for="rozmiarPalety">Rozmiar palety: <span id="etykietaRozmiaru">3 kolory</span></label>
                     <input type="range" id="rozmiarPalety" min="2" max="5" value="3">
                 </div>
 
@@ -101,6 +101,10 @@ session_start();
     <section class="srodek" id="popularne">
         <h2>Popularne teraz</h2>
         <div class="siatka-palet" id="kontenerPopularnych"></div>
+        <div class="wiecej">
+            <button type="button" id="przyciskWiecej" class="guzik">Zobacz więcej palet</button>
+            <button type="button" id="przyciskMniej" class="guzik ukryty">Zobacz mniej palet</button>
+        </div>
     </section>
     
     </main>

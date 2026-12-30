@@ -311,3 +311,44 @@ body.ciemny {
 .wiecej .guzik {
   margin: 0;
 }
+
+/* TELEFON */
+@media (max-width: 860px) {
+
+  .gora .srodek,
+  .szukaj,
+  .formularz,
+  .glowna .siatka-palet {
+    grid-template-columns: 1fr;
+  }
+
+  #kontenerPopularnych .karta-palety:first-child {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .srodek {
+    padding: 32px 20px 48px;
+  }
+
+  .gora h1 {
+    font-size: 72px;
+  }
+
+  .glowna h2 {
+    font-size: 44px;
+  }
+
+  .gora .guzik {
+    margin-bottom: 10px;
+  }
+
+  .paski {
+    height: 260px;
+  }
+
+  .paski .pasek {
+    height: 260px;
+    font-size: 14px;
+  }
+}

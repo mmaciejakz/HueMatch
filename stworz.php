@@ -42,6 +42,8 @@ $kolory = ["#1f2a44", "#3e5c76", "#e7d7c1", "#c97b63", "#8c3b2e"];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stwórz paletę - HueMatch</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
+    <link rel="stylesheet" href="style-nowy.css">
 </head>
 <body>
 

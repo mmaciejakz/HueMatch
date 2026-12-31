@@ -51,6 +51,8 @@ mysqli_stmt_close($zapytanie);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moje palety - HueMatch</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
+    <link rel="stylesheet" href="style-nowy.css">
 </head>
 <body>
 

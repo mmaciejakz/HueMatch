@@ -2,17 +2,16 @@
 // Wspólny pasek nawigacji dla wszystkich stron.
 // Strona, która go dołącza, musi wcześniej wywołać session_start().
 ?>
-<header class="navbar">
-    <a href="index.php" class="navbar_logo">HueMatch</a>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+<header class="naglowek">
+    <div class="naglowek_srodek">
+        <a href="index.php" class="logo">HueMatch</a>
+        <button type="button" class="hamburger" id="hamburger" title="Menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    <nav class="menu">
+            <a href="index.php#szukaj">Dobierz paletę</a>
 
-    <!-- na stronie głównej otwiera panel wyszukiwania (script.js),
-         na podstronach przenosi na stronę główną z otwartym panelem -->
-    <a href="index.php#szukaj" class="navbar_search" id="przyciskWyszukiwania">
-        <span class="navbar_search-icon">🔍</span>
-        <span class="navbar_search-text">Wyszukaj palet…</span>
-    </a>
-
-    <nav class="navbar_links">
         <a href="spolecznosc.php">Społeczność</a>
         <a href="stworz.php">Stwórz paletę</a>
         <?php if (isset($_SESSION["uzytkownik_id"])): ?>
@@ -31,8 +30,10 @@
             </details>
             <script src="menu.js"></script>
         <?php else: ?>
-            <a href="logowanie.php">Zaloguj się</a>
+            <a href="logowanie.php" class="menu_logowanie">Zaloguj się</a>
         <?php endif; ?>
     </nav>
+    </div>
 </header>
 <div id="powiadomienie" class="powiadomienie"></div>
+<script src="naglowek.js"></script>

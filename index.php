@@ -109,6 +109,8 @@ session_start();
     
     </main>
 
+    <?php include "stopka.php"; ?>
+
     <?php include "moje_ulubione.php"; ?>
     <script src="kolory.js"></script>
     <script src="script.js"></script>

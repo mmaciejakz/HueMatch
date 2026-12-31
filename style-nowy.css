@@ -453,6 +453,31 @@ body.ciemny .suwak .fa-moon {
 }
 
 
+/* STOPKA */
+.stopka {
+  border-top: 2px solid var(--tekst);
+  background: var(--tlo-gora);
+  color: var(--tekst);
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+  font-size: 18px;
+}
+
+.stopka_srodek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 40px;
+}
+
+.stopka p {
+  margin: 0;
+}
+
+
 /* TELEFON */
 @media (max-width: 860px) {
 
@@ -495,6 +520,10 @@ body.ciemny .suwak .fa-moon {
 
   .naglowek_srodek {
     padding: 16px 20px;
+  }
+
+  .stopka_srodek {
+    padding: 24px 20px;
   }
 
   .hamburger {

@@ -32,6 +32,12 @@
         <?php else: ?>
             <a href="logowanie.php" class="menu_logowanie">Zaloguj się</a>
         <?php endif; ?>
+
+        <button type="button" class="suwak" id="suwak" title="Jasna lub ciemna wersja">
+            <span class="suwak_kolko"></span>
+            <i class="fa-solid fa-sun"></i>
+            <i class="fa-solid fa-moon"></i>
+        </button>
     </nav>
     </div>
 </header>

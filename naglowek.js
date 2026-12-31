@@ -14,3 +14,19 @@ document.querySelector(".menu a").onclick = function () {
     ikona.classList.add("fa-bars");
     ikona.classList.remove("fa-xmark");
 };
+
+// Suwak przełącza jasną i ciemną wersję
+document.getElementById("suwak").onclick = function () {
+    document.body.classList.toggle("ciemny");
+
+    if (document.body.classList.contains("ciemny")) {
+        localStorage.setItem("motyw", "ciemny");
+    } else {
+        localStorage.setItem("motyw", "jasny");
+    }
+};
+
+ // po wejściu na stronę sprawdzamy, co było wybrane ostatnio
+    if (localStorage.getItem("motyw") == "ciemny") {
+    document.body.classList.add("ciemny");
+    };

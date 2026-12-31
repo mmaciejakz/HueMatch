@@ -398,6 +398,61 @@ html{
   display: none;
 }
 
+/* SUWAK jasna/ciemna */
+.suwak {
+  position: relative;
+  width: 80px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--tekst);
+  border-radius: 22px;
+  background: var(--tlo);
+  color: var(--tekst);
+  cursor: pointer;
+}
+
+.suwak_kolko {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--akcent);
+  transition: transform 0.25s;
+}
+
+.suwak i {
+  position: absolute;
+  top: 11px;
+  width: 34px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.suwak .fa-sun {
+  left: 3px;
+  color: var(--napis-na-akcencie);
+}
+
+.suwak .fa-moon {
+  left: 39px;
+}
+
+/* ciemna wersja: kółko jedzie na księżyc */
+body.ciemny .suwak_kolko {
+  transform: translateX(36px);
+}
+
+body.ciemny .suwak .fa-sun {
+  color: var(--tekst);
+}
+
+body.ciemny .suwak .fa-moon {
+  color: var(--napis-na-akcencie);
+}
+
+
 /* TELEFON */
 @media (max-width: 860px) {
 
@@ -484,6 +539,10 @@ html{
     background: var(--akcent);
     color: var(--napis-na-akcencie);
     text-align: center;
+  }
+
+  .suwak {
+    margin-top: 24px;
   }
 
   .menu .menu-profilu_lista {

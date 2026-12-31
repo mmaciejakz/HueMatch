@@ -491,3 +491,43 @@ html{
     border: none;
   }
 }
+
+
+/* ANIMACJE */
+@keyframes rozwin {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+.pasek {
+  transform-origin: top;
+  animation: rozwin 0.5s ease-out backwards;
+}
+
+.pasek:nth-child(2) { animation-delay: 0.08s; }
+.pasek:nth-child(3) { animation-delay: 0.16s; }
+.pasek:nth-child(4) { animation-delay: 0.24s; }
+.pasek:nth-child(5) { animation-delay: 0.32s; }
+
+
+@keyframes wjedz {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.menu.otwarte {
+  animation: wjedz 0.25s ease-out;
+}
+
+#kontenerWynikow .karta-palety {
+  animation: wjedz 0.4s ease-out;
+}
+
+.guzik {
+  transition: background 0.2s, color 0.2s;
+}
+
+.guzik:hover {
+  background: var(--tekst);
+  color: var(--tlo-gora);
+}

@@ -1,5 +1,5 @@
-<!-- MAKIETA: przykładowa strona pomalowana kolorami palety.
-     Dołączamy ją w paleta.php i stworz.php, a kolory wpisuje makieta.js. -->
+<!-- Makieta: udawana strona firmy, żeby zobaczyć paletę "w użyciu", a nie tylko w paskach.
+     Jest w paleta.php i stworz.php, a koloruje ją js/palety/makieta.js. -->
 <section class="makieta-sekcja">
     <h2>Podgląd na stronie</h2>
     <p class="makieta-sekcja_opis">
@@ -21,7 +21,7 @@
                 <span class="makieta_przycisk">Zobacz projekty</span>
                 <span class="makieta_przycisk makieta_przycisk--obrys">Cennik</span>
             </div>
-            <!-- "obrazek" złożony z prostych kształtów w kolorach palety -->
+            <!-- "obrazek" z samych kształtów, więc nie trzeba żadnego pliku i bierze kolory palety -->
             <div class="makieta_obraz">
                 <div class="makieta_kolo"></div>
                 <div class="makieta_prostokat"></div>

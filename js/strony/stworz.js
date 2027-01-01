@@ -1,11 +1,15 @@
-// stworz.js - kreator własnej palety (stworz.php)
+// =====================================================================
+//  stworz.js - kreator własnej palety (stworz.php)
+// =====================================================================
 
-// Odczytuje wybrane kolory i od razu pokazuje je w podglądzie.
-// Uruchamia się po wejściu na stronę i po każdej zmianie w formularzu.
+// Odświeża cały podgląd. Leci na start i przy każdej zmianie w formularzu
+// (oninput na <form> w stworz.php).
 function pokazPalete() {
     const ile = document.getElementById("ileKolorow").value;
     const kolory = [];
 
+    // próbników jest zawsze 5, te ponad wybrany rozmiar tylko chowamy,
+    // więc po zwiększeniu suwaka wybrane wcześniej kolory wracają
     for (let i = 0; i < 5; i++) {
         const pole = document.getElementById("pole" + i);
         const kolor = document.getElementById("kolor" + i).value.toUpperCase();
@@ -20,7 +24,8 @@ function pokazPalete() {
     }
 
     document.getElementById("etykietaRozmiaru").textContent = slowoKolory(ile);
-    document.getElementById("kodPalety").value = koloryNaKod(kolory);   // to wysyłamy do PHP
-    pomalujMakiete(kolory);                                             // podgląd na stronie
+    // PHP dostaje paletę jako jeden napis w ukrytym polu
+    document.getElementById("kodPalety").value = koloryNaKod(kolory);
+    pomalujMakiete(kolory);
 }
 pokazPalete();

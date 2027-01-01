@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "db.php";
+require_once "includes/db.php";
 
 $komunikat = "";
 $bledne_pola = [];
@@ -128,16 +128,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rejestracja - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Rejestracja - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="formularz-konto">
         <h1>Dołącz do HueMatch</h1>
@@ -194,7 +189,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         required
                         class="<?= in_array('haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
                     >
-                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="img/oko.svg" alt="Pokaż lub ukryj hasło"></button>
                 </div>
                 <ul class="wymagania">
                     <li id="wymaganieDlugosc">Minimum 8 znaków</li>
@@ -217,7 +212,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         required
                         class="<?= in_array('powtorz_haslo', $bledne_pola, true) ? 'pole-blad' : '' ?>"
                     >
-                    <button type="button" class="oczko" onclick="pokazHaslo('powtorz_haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                    <button type="button" class="oczko" onclick="pokazHaslo('powtorz_haslo', this)" title="Pokaż lub ukryj hasło"><img src="img/oko.svg" alt="Pokaż lub ukryj hasło"></button>
                 </div>
             </div>
 
@@ -231,6 +226,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <p>Masz już konto? <a href="logowanie.php">Zaloguj się</a></p>
     </main>
 
-    <script src="haslo.js"></script>
+    <script src="js/wspolne/haslo.js"></script>
 </body>
 </html>

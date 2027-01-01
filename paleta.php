@@ -1,10 +1,11 @@
 <?php
-// Podstrona jednej palety. Paleta jest zapisana w adresie, np.
+// Podstrona jednej palety. Cała paleta siedzi w adresie:
 // paleta.php?kolory=2F4565-59A0A1-7B77B8
-// Dzięki temu link można komuś wysłać - zobaczy dokładnie tę samą paletę.
+// Nie trzeba jej więc nigdzie zapisywać, a link pokaże każdemu to samo.
 session_start();
 
-// 1. Odczyt i sprawdzenie kolorów z adresu
+// 1. Adres może ktoś przerobić ręcznie, więc sprawdzamy: 2-5 poprawnych kodów HEX.
+//    Dopiero po tym wolno je wstawiać do HTML i bazy
 $kod = strtoupper(trim($_GET["kolory"] ?? ""));
 $kolory = explode("-", $kod);
 
@@ -19,10 +20,10 @@ $zalogowany = isset($_SESSION["uzytkownik_id"]);
 $wUlubionych = false;
 
 if ($poprawna && $zalogowany) {
-    require_once "db.php";
+    require_once "includes/db.php";
     $idUzytkownika = $_SESSION["uzytkownik_id"];
 
-    // 2. Kliknięcie "Dodaj do ulubionych" / "Usuń z ulubionych"
+    // 2. Duży przycisk ulubionych - zwykły formularz (serduszka na kartach idą przez api/polub.php)
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (($_POST["akcja"] ?? "") === "dodaj") {
             $zapytanie = mysqli_prepare($polaczenie, "INSERT IGNORE INTO favorites (user_id, colors) VALUES (?, ?)");
@@ -33,12 +34,12 @@ if ($poprawna && $zalogowany) {
         mysqli_stmt_execute($zapytanie);
         mysqli_stmt_close($zapytanie);
 
-        // przeładowanie strony, żeby odświeżenie nie wysyłało formularza ponownie
+        // przekierowanie, żeby F5 nie wysłało formularza drugi raz
         header("Location: paleta.php?kolory=" . $kod);
         exit;
     }
 
-    // 3. Czy ta paleta jest już w ulubionych?
+    // 3. Od tego zależy, który przycisk pokazać
     $zapytanie = mysqli_prepare($polaczenie, "SELECT id FROM favorites WHERE user_id = ? AND colors = ?");
     mysqli_stmt_bind_param($zapytanie, "is", $idUzytkownika, $kod);
     mysqli_stmt_execute($zapytanie);
@@ -53,16 +54,11 @@ $slowoKolory = $liczbaKolorow < 5 ? "kolory" : "kolorów";
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paleta - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Paleta - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="widok-palety">
 
@@ -78,7 +74,7 @@ $slowoKolory = $liczbaKolorow < 5 ? "kolory" : "kolorów";
             <a href="index.php" class="powrot-glowna">← Powrót</a>
         </div>
 
-        <!-- duże pola kolorów; kliknięcie kopiuje HEX, RGB i HSL uzupełnia paleta.js -->
+        <!-- duże pola kolorów: klik kopiuje HEX, puste <span> na RGB i HSL wypełnia paleta.js -->
         <div class="widok-palety_kolory">
             <?php for ($i = 0; $i < $liczbaKolorow; $i++): ?>
                 <div class="widok-palety_kolumna" onclick="kopiujKolor('#<?= $kolory[$i] ?>')" title="Kliknij, aby skopiować">
@@ -116,15 +112,16 @@ $slowoKolory = $liczbaKolorow < 5 ? "kolory" : "kolorów";
             <?php endif; ?>
         </div>
 
-        <?php include "makieta.php"; ?>
+        <?php include "includes/makieta.php"; ?>
 
-        <script src="kolory.js"></script>
-        <script src="makieta.js"></script>
+        <script src="js/palety/kolory.js"></script>
+        <script src="js/palety/schowek.js"></script>
+        <script src="js/palety/makieta.js"></script>
         <script>
-            // kolory tej palety przekazane z PHP do JavaScriptu, np. ["#2F4565", "#59A0A1"]
+            // kod z adresu zamieniamy na tablicę, np. ["#2F4565", "#59A0A1"]
             const KOLORY_PALETY = kodNaKolory("<?= $kod ?>");
         </script>
-        <script src="paleta.js"></script>
+        <script src="js/strony/paleta.js"></script>
 
     <?php endif; ?>
 

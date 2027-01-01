@@ -1,13 +1,16 @@
-// Maluje makietę strony (makieta.php) podanymi kolorami.
-// Używają tego paleta.js i stworz.js.
-// Każdy kolor dostaje swoją rolę:
-//   tło     - najjaśniejszy kolor
-//   tekst   - najciemniejszy kolor
-//   akcent  - najbardziej nasycony z pozostałych (przyciski)
-//   dodatek - jeszcze inny kolor z palety (wyróżniona karta, kształty w "obrazku")
+// =====================================================================
+//  makieta.js - maluje przykładową stronę kolorami palety
+//  (includes/makieta.php; używane na paleta.php i stworz.php)
+// =====================================================================
+
+// Paleta nie mówi, który kolor jest od czego, więc zgadujemy:
+//   tło     - najjaśniejszy
+//   tekst   - najciemniejszy
+//   akcent  - najbardziej nasycony z reszty (przyciski)
+//   dodatek - jeszcze jakiś inny (wyróżniona karta, kształty w "obrazku")
 function pomalujMakiete(kolory) {
 
-    // szukamy najjaśniejszego i najciemniejszego koloru
+    // tło i tekst
     let tlo = kolory[0];
     let tekst = kolory[0];
     for (let i = 1; i < kolory.length; i++) {
@@ -19,8 +22,7 @@ function pomalujMakiete(kolory) {
         }
     }
 
-    // z pozostałych kolorów wybieramy najbardziej nasycony
-    // (gdy paleta ma tylko 2 kolory, akcentem zostaje kolor tekstu)
+    // akcent. Przy 2 kolorach nie ma z czego wybrać i zostaje kolor tekstu
     let akcent = tekst;
     let najwiekszeNasycenie = -1;
     for (let i = 0; i < kolory.length; i++) {
@@ -31,7 +33,7 @@ function pomalujMakiete(kolory) {
         }
     }
 
-    // dodatek: kolor, który nie dostał jeszcze żadnej roli (jeśli go nie ma - kolor tekstu)
+    // dodatek - cokolwiek jeszcze niewykorzystanego, inaczej też kolor tekstu
     let dodatek = tekst;
     for (let i = 0; i < kolory.length; i++) {
         const kolor = kolory[i];
@@ -40,13 +42,14 @@ function pomalujMakiete(kolory) {
         }
     }
 
-    // gdy nawet najciemniejszy kolor jest za jasny na czytelny tekst (np. paleta pastelowa),
-    // tekst piszemy prawie czarnym kolorem
+    // w jasnych paletach (pastele) nawet najciemniejszy kolor jest za blady
+    // na tekst, więc wtedy dajemy prawie czarny. Robimy to na końcu,
+    // żeby nie zepsuć wyboru akcentu i dodatku wyżej
     if (jasnoscDlaOka(tekst) > 110) {
         tekst = "#111111";
     }
 
-    // wpisujemy kolory do zmiennych CSS makiety - resztę robi style.css
+    // wrzucamy do zmiennych CSS makiety, resztę robi css/makieta.css
     const makieta = document.getElementById("makieta");
     makieta.style.setProperty("--tlo", tlo);
     makieta.style.setProperty("--tekst", tekst);

@@ -1,0 +1,182 @@
+/* PODSTRONY PALET - paleta.php, stworz.php, moje_palety.php, spolecznosc.php, ulubione.php */
+
+/* sekcje z paletami */
+.sekcja-popularne {
+    padding: 40px;
+}
+
+.sekcja-popularne h2 {
+    text-align: center;
+    margin: 0 0 28px;
+}
+
+/* autor i liczba polubień pod paletą (spolecznosc.php) */
+.autor-palety {
+    margin: 10px 14px 0;
+    font-size: 0.85rem;
+    color: var(--tekst-szary);
+    overflow-wrap: anywhere;
+}
+
+/* "Opublikuj" i "Usuń" obok siebie (moje_palety.php) */
+.przyciski-palety {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* PODSTRONA PALETY (paleta.php) */
+.widok-palety {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+.widok-palety_naglowek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.widok-palety_naglowek h1 {
+    margin: 0;
+    font-size: 1.6rem;
+}
+
+.widok-palety_naglowek .powrot-glowna {
+    margin: 0;
+}
+
+.widok-palety_kolory {
+    display: flex;
+    background: var(--tlo-karty);
+    border-radius: var(--promien);
+    overflow: hidden;
+}
+
+.widok-palety_kolumna {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: flex 0.35s ease;
+}
+
+/* tak samo jak na kartach: kolor pod myszką się rozsuwa */
+.widok-palety_kolumna:hover {
+    flex: 1.8;
+}
+
+.widok-palety_swatch {
+    height: 340px;
+}
+
+.widok-palety_info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    font-size: 0.8rem;
+    color: var(--tekst-szary);
+}
+
+.widok-palety_info b {
+    font-size: 1.05rem;
+    color: var(--tekst-ciemny);
+}
+
+.widok-palety_akcje {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: end;
+    margin-top: 24px;
+    padding: 24px;
+    background: var(--tlo-sekcji);
+    border-radius: var(--promien);
+}
+
+.widok-palety_udostepnij {
+    display: flex;
+    gap: 8px;
+}
+
+.widok-palety_udostepnij input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: var(--promien-mala);
+    border: 1px solid var(--obwodka);
+    background: var(--tlo-pola);
+    font-size: 0.9rem;
+}
+
+.widok-palety_akcje .pole {
+    min-width: 0;
+}
+
+.widok-palety_akcje form {
+    margin: 0;
+}
+
+/* KREATOR WŁASNEJ PALETY (stworz.php) */
+.kreator_pola {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px 36px;
+    margin-bottom: 28px;
+}
+
+.kreator_kolory {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.kreator_kolor {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.kreator_kolor input {
+    display: block;
+    width: 100%;
+    height: 120px;
+    margin-bottom: 8px;
+    padding: 4px;
+    border: 1px solid var(--obwodka);
+    border-radius: var(--promien-mala);
+    background: var(--tlo-pola);
+    cursor: pointer;
+}
+
+
+/* TELEFON i węższe okno */
+@media (max-width: 860px) {
+
+    .sekcja-popularne,
+    .widok-palety {
+        padding: 24px;
+    }
+
+    /* na telefonie kolory palety jeden pod drugim */
+    .widok-palety_kolory {
+        flex-direction: column;
+    }
+
+    .widok-palety_kolumna {
+        flex-direction: row;
+    }
+
+    .widok-palety_swatch {
+        width: 45%;
+        height: 90px;
+    }
+
+    .widok-palety_akcje {
+        grid-template-columns: 1fr;
+    }
+}

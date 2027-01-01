@@ -1,0 +1,72 @@
+/* KOLORY CAŁEGO SERWISU - motyw jasny i ciemny.
+   body.ciemny włącza js/wspolne/naglowek.js. */
+
+/* motyw jasny */
+:root {
+    /* nowy wygląd: strona główna, pasek, stopka */
+    --tlo: #FFFFFF;
+    --tlo-gora: #F4F6F5;
+    --tekst: #1B211E;
+    --akcent: #1F6B4A;
+    --napis-na-akcencie: #FFFFFF;
+
+    /* podstrony (starszy zestaw nazw) */
+    --zielony-ciemny: #0d3b26;
+    --zielony-ciemny-hover: #0a2e1d;
+    --tlo-sekcji: #e6e6e6;
+    --tlo-karty: #eeeeee;
+    --bialy: #ffffff;
+    --tlo-pola: #ffffff;  /* tło strony, pól i jasnych przycisków */
+    --blad: #b3261e;
+    --sukces: #17692f;
+    --tekst-ciemny: #111111;
+    --tekst-szary: #555555;
+    --obwodka: #d6d6d6;
+    --promien: 16px;
+    --promien-mala: 8px;
+}
+
+/* motyw ciemny */
+body.ciemny {
+    --tlo: #151917;
+    --tlo-gora: #1D2320;
+    --tekst: #EDF1EF;
+    --akcent: #6CC39A;
+    --napis-na-akcencie: #10231A;
+
+    --zielony-ciemny: #6CC39A;  /* w ciemnym musi być jasny, bo to też kolor linków */
+    --zielony-ciemny-hover: #86D1AD;
+    --tlo-sekcji: #1D2320;
+    --tlo-karty: #232A27;
+    --tlo-pola: #151917;
+    --tekst-ciemny: #EDF1EF;
+    --tekst-szary: #ADB8B3;
+    --obwodka: #3A4440;
+    --blad: #FF8A80;
+    --sukces: #7BD494;
+}
+
+/* paski przewijania i natywne kontrolki (próbnik, checkboxy) też na ciemno */
+html:has(body.ciemny) {
+    color-scheme: dark;
+}
+
+/* czarne ikonki odwracamy na białe */
+body.ciemny .ikona-profilu,
+body.ciemny .oczko img {
+    filter: invert(1);
+}
+
+/* kółko z ludzikiem na profilu zostaje jasne, żeby ludzik był widoczny */
+body.ciemny .profil_zdjecie {
+    background-color: #ccd5d1;
+}
+
+body.ciemny .konto-usuniete {
+    background: #1f3d2a;
+    color: var(--sukces);
+}
+
+body.ciemny .formularz-konto input.pole-blad {
+    background-color: #3a2220;
+}

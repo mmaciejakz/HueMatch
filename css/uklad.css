@@ -1,0 +1,274 @@
+/* UKŁAD - górny pasek z menu, suwak motywu i stopka */
+
+/* ludzik obok nazwy użytkownika */
+.ikona-profilu {
+    width: 16px;
+    vertical-align: middle;
+    position: relative;
+    top: -2px;
+}
+
+/* menu rozwijane po kliknięciu w nazwę użytkownika */
+.menu-profilu {
+    position: relative;
+}
+
+.menu-profilu summary {
+    list-style: none;  /* chowa domyślny trójkącik */
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.menu-profilu_lista {
+    position: absolute;  /* lista leży nad stroną i jej nie przesuwa */
+    right: 0;
+    top: 34px;
+    z-index: 100;
+    min-width: 180px;
+    padding: 8px;
+    background: var(--tlo-pola);
+    border: 1px solid var(--obwodka);
+    border-radius: var(--promien-mala);
+}
+
+.menu-profilu_lista a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: var(--promien-mala);
+}
+
+.menu-profilu_lista a:hover {
+    background: var(--tlo-sekcji);
+}
+
+/* HEADER */
+.naglowek {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+    font-size: 18px;
+}
+
+.naglowek_srodek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+}
+
+.logo {
+    color: var(--tekst);
+    font-family: 'Darker Grotesque', Arial, sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+}
+
+.menu a {
+    color: var(--tekst);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* zielona kreska po najechaniu */
+.menu > a {
+    padding: 6px 0;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.menu > a:hover {
+    border-bottom-color: var(--akcent);
+}
+
+/* "Zaloguj się" jako przycisk w ramce */
+.menu > .menu_logowanie {
+    padding: 8px 20px;
+    border: 2px solid var(--tekst);
+}
+
+.menu > .menu_logowanie:hover {
+    border-color: var(--tekst);
+    background: var(--tekst);
+    color: var(--tlo-gora);
+}
+
+/* rozwijane menu profilu */
+.menu summary {
+    font-size: 18px;
+}
+
+.menu .menu-profilu_lista {
+    border: 2px solid var(--tekst);
+    border-radius: 0;
+    background: var(--tlo);
+}
+
+/* HAMBURGER: na komputerze go nie ma */
+.hamburger {
+    display: none;
+}
+
+/* SUWAK jasna/ciemna */
+.suwak {
+    position: relative;
+    width: 80px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid var(--tekst);
+    border-radius: 22px;
+    background: var(--tlo);
+    color: var(--tekst);
+    cursor: pointer;
+}
+
+.suwak_kolko {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--akcent);
+    transition: transform 0.25s;
+}
+
+.suwak i {
+    position: absolute;
+    top: 11px;
+    width: 34px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.suwak .fa-sun {
+    left: 3px;
+    color: var(--napis-na-akcencie);
+}
+
+.suwak .fa-moon {
+    left: 39px;
+}
+
+/* ciemna wersja: kółko jedzie na księżyc */
+body.ciemny .suwak_kolko {
+    transform: translateX(36px);
+}
+
+body.ciemny .suwak .fa-sun {
+    color: var(--tekst);
+}
+
+body.ciemny .suwak .fa-moon {
+    color: var(--napis-na-akcencie);
+}
+
+/* STOPKA */
+.stopka {
+    border-top: 2px solid var(--tekst);
+    background: var(--tlo-gora);
+    color: var(--tekst);
+    font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+    font-size: 18px;
+}
+
+.stopka_srodek {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 28px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 40px;
+}
+
+.stopka p {
+    margin: 0;
+}
+
+.menu.otwarte {
+    animation: wjedz 0.25s ease-out;
+}
+
+
+/* TELEFON i węższe okno */
+@media (max-width: 860px) {
+
+    .naglowek_srodek {
+        padding: 16px 20px;
+    }
+
+    .stopka_srodek {
+        padding: 24px 20px;
+    }
+
+    .hamburger {
+        display: block;
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: none;
+        color: var(--tekst);
+        font-size: 28px;
+        cursor: pointer;
+    }
+
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        padding: 0 20px 24px;
+        border-bottom: 2px solid var(--tekst);
+        background: var(--tlo);
+    }
+
+    .menu.otwarte {
+        display: flex;
+    }
+
+    .menu > a,
+    .menu summary {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--tekst);
+        font-size: 22px;
+    }
+
+    .menu > .menu_logowanie {
+        margin-top: 24px;
+        padding: 12px;
+        background: var(--akcent);
+        color: var(--napis-na-akcencie);
+        text-align: center;
+    }
+
+    .suwak {
+        margin-top: 24px;
+    }
+
+    .menu .menu-profilu_lista {
+        position: static;
+        border: none;
+    }
+}

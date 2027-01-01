@@ -1,10 +1,11 @@
 // =====================================================================
-//  paleta.js - podstrona palety (paleta.php)
-//  KOLORY_PALETY ustawia paleta.php, wspólne funkcje są w kolory.js.
+//  paleta.js - podstrona jednej palety (paleta.php)
+//  KOLORY_PALETY ustawia paleta.php na podstawie adresu.
 // =====================================================================
 
 
-// ---------- 1. Pod każdym kolorem wypisujemy jego RGB i HSL ----------
+// ---------- 1. RGB i HSL pod każdym kolorem ----------
+// HEX wypisuje już PHP, resztę liczymy tu, bo przeliczniki są w kolory.js
 
 for (let i = 0; i < KOLORY_PALETY.length; i++) {
     const rgb = hexNaRgb(KOLORY_PALETY[i]);
@@ -15,7 +16,8 @@ for (let i = 0; i < KOLORY_PALETY.length; i++) {
 }
 
 
-// ---------- 2. Udostępnianie: link do palety i przycisk "Kopiuj link" ----------
+// ---------- 2. Udostępnianie ----------
+// cała paleta siedzi w adresie, więc wystarczy skopiować adres strony
 
 document.getElementById("linkPalety").value = location.href;
 
@@ -25,6 +27,6 @@ document.getElementById("przyciskKopiuj").onclick = function () {
 };
 
 
-// ---------- 3. Makieta strony w kolorach palety (makieta.js) ----------
+// ---------- 3. Makieta ----------
 
 pomalujMakiete(KOLORY_PALETY);

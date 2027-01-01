@@ -1,0 +1,509 @@
+/* STRONA GŁÓWNA (index.php) - góra z pasami, formularz generatora, wyniki, popularne */
+
+/* napis na stronie głównej po usunięciu konta */
+.konto-usuniete {
+    margin: 0;
+    padding: 14px;
+    text-align: center;
+    font-weight: 600;
+    background: #dff3e4;
+    color: #17692f;
+}
+
+/* Środek strony głównej */
+.glowna {
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.glowna h1,
+.glowna h2 {
+    font-family: 'Darker Grotesque', Arial, sans-serif;
+    font-weight: 900;
+}
+
+/* GÓRA */
+.gora {
+    background: var(--tlo-gora);
+}
+
+.srodek {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 40px 72px;
+}
+
+.gora .srodek {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+/* Napisy */
+.gora h1 {
+    margin: 0 0 24px;
+    font-size: 110px;
+    line-height: 0.82;
+    letter-spacing: -3px;
+}
+
+.gora p {
+    max-width: 440px;
+    margin: 0 0 28px;
+    font-size: 20px;
+}
+
+/* Przycisk */
+.guzik {
+    display: inline-block;
+    margin-right: 8px;
+    padding: 11px 26px;
+    border: 2px solid var(--tekst);
+    background: transparent;
+    color: var(--tekst);
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.guzik--glowny {
+    background: var(--akcent);
+    color: var(--napis-na-akcencie);
+}
+
+/*Pasy*/
+.paski {
+    display: flex;
+    align-items: flex-start;
+    height: 480px;
+}
+
+.pasek {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-right: -2px;
+    padding-bottom: 16px;
+    border: 2px solid var(--tekst);
+    font-weight: 700;
+    cursor: pointer;
+    transition: flex 0.3s;
+}
+
+.pasek:hover {
+    flex: 1.5;
+}
+
+.pasek:nth-child(1) {
+    height: 480px;
+}
+
+.pasek:nth-child(2) {
+    height: 390px;
+}
+
+.pasek:nth-child(3) {
+    height: 435px;
+}
+
+.pasek:nth-child(4) {
+    height: 320px;
+}
+
+.pasek:nth-child(5) {
+    height: 365px;
+}
+
+/* FORMULARZ */
+#szukaj {
+    border-bottom: 2px solid var(--tekst);
+}
+
+.szukaj {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+}
+
+.glowna h2 {
+    margin: 0 0 14px;
+    font-size: 56px;
+    line-height: 0.9;
+    letter-spacing: -1px;
+}
+
+.szukaj p {
+    margin: 0;
+}
+
+/* ramka z polami. Linie między polami to tło formularza prześwitujące przez 2px odstępu */
+.formularz {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    border: 2px solid var(--tekst);
+    background: var(--tekst);
+}
+
+.komorka {
+    padding: 20px 24px 22px;
+    background: var(--tlo);
+}
+
+.caly-wiersz {
+    grid-column: 1 / -1;
+}
+
+.nazwa-pola {
+    display: block;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+/* pole na kod i próbnik sklejone w jedno */
+.wybor-koloru {
+    display: flex;
+}
+
+.wybor-koloru input {
+    height: 48px;
+    border: 2px solid var(--tekst);
+    border-radius: 0;
+    background: var(--tlo);
+    color: var(--tekst);
+    font-family: inherit;
+    font-size: 18px;
+}
+
+#kolorTekst {
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px;
+}
+
+#kolorPicker {
+    width: 64px;
+    margin-left: -2px;
+    padding: 0;
+    cursor: pointer;
+}
+
+#kolorPicker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#kolorPicker::-webkit-color-swatch {
+    border: none;
+}
+
+#kolorPicker::-moz-color-swatch {
+    border: none;
+    border-radius: 0;
+}
+
+#podpowiedzKoloru {
+    font-size: 15px;
+}
+
+/* suwaki: płaski tor i prostokątny uchwyt, jak mały pasek z góry strony.
+   Chrome i Firefox mają osobne nazwy, a połączyć w jedną regułę się ich nie da */
+.formularz input[type="range"] {
+    width: 100%;
+    height: 48px;
+    margin: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    cursor: pointer;
+}
+
+.formularz input[type="range"]::-webkit-slider-runnable-track {
+    height: 8px;
+    border: 2px solid var(--tekst);
+}
+
+.formularz input[type="range"]::-moz-range-track {
+    height: 4px;
+    border: 2px solid var(--tekst);
+}
+
+.formularz input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 36px;
+    margin-top: -16px;
+    border: 2px solid var(--tekst);
+    background: var(--akcent);
+}
+
+.formularz input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 32px;
+    border: 2px solid var(--tekst);
+    border-radius: 0;
+    background: var(--akcent);
+}
+
+.opisy-suwaka {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+}
+
+/* kafelki stylu */
+.wybor-stylu {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.styl {
+    position: relative;
+    cursor: pointer;
+}
+
+/* radio schowane, ale dalej działa z klawiatury */
+.styl input {
+    position: absolute;
+    opacity: 0;
+}
+
+.styl span {
+    display: block;
+    padding: 10px 4px;
+    border: 2px solid var(--tekst);
+    font-size: 16px;
+    font-weight: 700;
+    text-align: center;
+    transition: background 0.2s, color 0.2s;
+}
+
+.styl:hover span {
+    background: var(--tlo-gora);
+}
+
+.styl input:checked + span {
+    background: var(--akcent);
+    color: var(--napis-na-akcencie);
+}
+
+.styl input:focus-visible + span {
+    outline: 3px solid var(--akcent);
+    outline-offset: 2px;
+}
+
+/* przycisk wypełnia całą ostatnią komórkę */
+.formularz .guzik {
+    margin: 0;
+    border: none;
+    font-size: 24px;
+}
+
+.formularz .guzik:hover .strzalka {
+    transform: translateX(4px);
+}
+
+/* przycisk bez ramki, np. "Wyczyść wyniki" */
+.guzik-tekst {
+    padding: 8px 0;
+    border: none;
+    background: none;
+    color: var(--tekst);
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.guzik-tekst:hover {
+    color: var(--akcent);
+}
+
+.strzalka {
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.guzik-tekst:hover .strzalka {
+    transform: translateX(-4px);
+}
+
+/* PALETY */
+.glowna .siatka-palet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 24px;
+    margin-top: 28px;
+}
+
+/* pierwsza popularna paleta jest większa */
+#kontenerPopularnych .karta-palety:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* pojedyncza karta */
+.glowna .karta-palety {
+    display: flex;
+    flex-direction: column;
+    background: none;
+    border-radius: 0;
+}
+
+.glowna .karta-palety_kolory {
+    flex: 1;
+    min-height: 170px;
+}
+
+.glowna .karta-palety_info {
+    padding: 10px 0;
+    color: var(--tekst);
+    font-size: 16px;
+}
+
+.glowna .karta-palety_otworz {
+    color: var(--tekst);
+}
+
+.glowna .karta-palety_info:hover .karta-palety_otworz {
+    color: var(--akcent);
+}
+
+/* wybrane filtry nad wynikami */
+.glowna .pigulka-filtra {
+    border: 1px solid var(--tekst);
+    border-radius: 0;
+    background: none;
+    font-size: 15px;
+}
+
+#sekcjaWynikow {
+    background: var(--tlo-gora);
+}
+
+/* przycisk "Zobacz więcej palet" */
+.wiecej {
+    margin-top: 48px;
+    text-align: center;
+}
+
+.wiecej .guzik {
+    margin: 0;
+}
+
+/* ANIMACJE */
+@keyframes rozwin {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.pasek {
+    transform-origin: top;
+    animation: rozwin 0.5s ease-out backwards;
+}
+
+.pasek:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.pasek:nth-child(3) {
+    animation-delay: 0.16s;
+}
+
+.pasek:nth-child(4) {
+    animation-delay: 0.24s;
+}
+
+.pasek:nth-child(5) {
+    animation-delay: 0.32s;
+}
+
+@keyframes wjedz {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#kontenerWynikow .karta-palety {
+    animation: wjedz 0.4s ease-out;
+}
+
+.guzik {
+    transition: background 0.2s, color 0.2s;
+}
+
+.guzik:hover {
+    background: var(--tekst);
+    color: var(--tlo-gora);
+}
+
+
+/* TELEFON i węższe okno */
+@media (max-width: 860px) {
+
+    .gora .srodek,
+    .szukaj,
+    .formularz,
+    .glowna .siatka-palet {
+        grid-template-columns: 1fr;
+    }
+
+    #kontenerPopularnych .karta-palety:first-child {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .srodek {
+        padding: 32px 20px 48px;
+    }
+
+    .gora h1 {
+        font-size: 72px;
+    }
+
+    .glowna h2 {
+        font-size: 44px;
+    }
+
+    .gora .guzik {
+        margin-bottom: 10px;
+    }
+
+    .wybor-stylu {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .styl:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .formularz .guzik {
+        padding: 18px;
+    }
+
+    .paski {
+        height: 260px;
+    }
+
+    .paski .pasek {
+        height: 260px;
+        font-size: 14px;
+    }
+}

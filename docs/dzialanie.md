@@ -1,17 +1,19 @@
 # HueMatch – jak to działa
 
-## Pliki
+## Układ folderów
 
-| Plik | Co robi |
+| Gdzie | Co tam jest |
 |---|---|
-| `index.php` | strona główna: pobiera palety z bazy do hero i do „Popularne teraz”, ma formularz wyszukiwania |
-| `script.js` | strona główna: rysuje palety, otwiera panel, czyta filtry i pokazuje wyniki |
-| `kolory.js` | wspólne funkcje: zamiana zapisu koloru, kopiowanie HEX, karta palety, generator palet |
-| `paleta.php` + `paleta.js` | podstrona jednej palety: RGB/HSL, udostępnianie, ulubione, makieta strony |
-| `ulubione.php` | ulubione palety zalogowanego użytkownika |
-| `naglowek.php` | pasek nawigacji + dymek „Skopiowano” (dołączany na każdej stronie) |
+| główny folder | strony, które widać w adresie (`index.php`, `paleta.php`, `logowanie.php` itd.) |
+| `includes/` | kawałki PHP dołączane do stron: `head`, nagłówek, stopka, baza, makieta, ulubione |
+| `api/` | pliki PHP wołane przez `fetch` (popularne, serduszko) |
+| `js/palety/` | logika palet: `kolory`, `generator`, `karta`, `schowek`, `makieta` |
+| `js/strony/` | po jednym skrypcie na stronę (główna ma dwa: `glowna` i `wyszukiwarka`) |
+| `js/wspolne/` | nagłówek, menu, hasło |
+| `css/` | style podzielone tematycznie, kolory obu motywów w `zmienne.css` |
+| `img/`, `baza/`, `docs/`, `stare/` | ikonki, SQL, notatki, nieużywane stare pliki |
 
-`kolory.js` trzeba dołączyć **przed** skryptem danej strony.
+Kolejność skryptów ma znaczenie: `kolory.js` zawsze pierwszy.
 
 ## Na całej stronie
 
@@ -19,17 +21,18 @@
   Funkcja kopiuje kod i na 1,5 s pokazuje dymek „Skopiowano #3A7BD5”.
 - **Rozsuwanie kolorów robi sam CSS.** Każdy kolor ma `flex: 1` (1 część szerokości),
   a kolor pod myszką `flex: 3`, więc pozostałe same się zwężają.
-- **Karta palety** jest wszędzie taka sama: tworzy ją funkcja `htmlKartyPalety()` w `kolory.js`.
+- **Karta palety** jest wszędzie taka sama: tworzy ją funkcja `htmlKartyPalety()` w `js/palety/karta.js`.
   Kliknięcie w kolor kopiuje HEX, kliknięcie w dolny pasek („Otwórz →”) otwiera paletę.
 
 ## Strona główna
 
-- **Hero:** 4 losowe palety z tabeli `favorites`. Gdy w bazie jest ich mniej, PHP dokłada przykładowe.
-- **Popularne teraz:** 6 palet, które najwięcej osób dodało do ulubionych (`COUNT(*)` + `GROUP BY`).
-  Gdy nikt jeszcze nic nie polubił, pokazujemy przykładowe palety.
-- PHP przekazuje palety do JavaScriptu jako `PALETY_HERO` i `PALETY_POPULARNE`.
+- **Góra:** kolorowe pasy. Na start stała paleta, „Losuj paletę” bierze jedną z generatora.
+- **Formularz:** kolor, rozmiar, styl i temperatura, wyniki to 6 palet liczonych w przeglądarce.
+- **Popularne teraz:** 6 palet (po „Zobacz więcej” 12), które najwięcej osób dodało do ulubionych
+  (`COUNT(*)` + `GROUP BY`). Wolne miejsca zajmują przykładowe palety z `includes/przykladowe.php`.
+- Listę zwraca `api/popularne.php` jako JSON.
 
-## Generator palet krok po kroku (`kolory.js`)
+## Generator palet krok po kroku (`js/palety/generator.js`)
 
 Kolory liczymy w HSL: odcień (miejsce na kole barw 0–359°), nasycenie (0–100) i jasność (0–100).
 
@@ -53,9 +56,9 @@ Paleta jest zapisana w adresie: `paleta.php?kolory=2F4565-59A0A1-7B77B8`.
 
 - Link można wysłać komuś innemu, a zobaczy tę samą paletę.
 - Zalogowany użytkownik może dodać albo usunąć paletę z ulubionych.
-- **Makieta:** `paleta.js` daje każdemu kolorowi rolę: najjaśniejszy to tło, najciemniejszy to tekst,
+- **Makieta:** `js/palety/makieta.js` daje każdemu kolorowi rolę: najjaśniejszy to tło, najciemniejszy to tekst,
   najbardziej nasycony to przyciski, kolejny to dodatek. Kolory trafiają do zmiennych CSS
-  (`--tlo`, `--tekst`, `--akcent`, `--dodatek`), a resztę robi `style.css`.
+  (`--tlo`, `--tekst`, `--akcent`, `--dodatek`), a resztę robi `css/makieta.css`.
   Gdy paleta jest bardzo jasna, tekst jest prawie czarny, żeby dało się go przeczytać.
 
 ## Co łatwo zmienić
@@ -63,4 +66,4 @@ Paleta jest zapisana w adresie: `paleta.php?kolory=2F4565-59A0A1-7B77B8`.
 - zakresy stylów: obiekt `STYLE`
 - harmonie i liczba wyników: tablica `HARMONIE`
 - strefy temperatury: `SRODEK_STREFY` i `SZEROKOSC_STREFY`
-- przykładowe palety: `$przykladowePalety` w `index.php`
+- przykładowe palety: `$przykladowePalety` w `includes/przykladowe.php`

@@ -1,26 +1,21 @@
 <?php
-// Strona główna
+// Strona główna. PHP prawie nic tu nie robi - palety generuje i rysuje JavaScript.
 session_start();
 ?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HueMatch - Strona główna</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "HueMatch - Strona główna"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
     <main class="glowna">
     <?php if (isset($_GET["konto"])): ?>
         <p class="konto-usuniete">Konto zostało usunięte.</p>
     <?php endif; ?>
 
-    <!-- HERO -->
+    <!-- GÓRA: hasło i kolorowe pasy (pasy wstawia glowna.js) -->
     <section class="gora">
         <div class="srodek">
 
@@ -37,7 +32,7 @@ session_start();
         </div>
     </section>
 
-        <!-- FORMULARZ -->
+    <!-- FORMULARZ generatora, obsługuje go wyszukiwarka.js -->
     <section id="szukaj">
         <div class="srodek szukaj">
 
@@ -48,7 +43,7 @@ session_start();
 
             <form id="formularzFiltrow" class="formularz">
 
-                <div>
+                <div class="komorka">
                     <label class="nazwa-pola" for="kolorTekst">Twój kolor</label>
                     <div class="wybor-koloru">
                         <input type="text" id="kolorTekst" placeholder="np. #3A7BD5" maxlength="7">
@@ -57,21 +52,27 @@ session_start();
                     <span id="podpowiedzKoloru"></span>
                 </div>
 
-                <div>
+                <div class="komorka">
                     <label class="nazwa-pola" for="rozmiarPalety">Rozmiar palety: <span id="etykietaRozmiaru">3 kolory</span></label>
                     <input type="range" id="rozmiarPalety" min="2" max="5" value="3">
+                    <div class="opisy-suwaka">
+                        <span>2</span><span>3</span><span>4</span><span>5</span>
+                    </div>
                 </div>
 
-                <div class="caly-wiersz">
+                <div class="komorka caly-wiersz">
                     <span class="nazwa-pola">Styl</span>
-                    <label class="styl"><input type="radio" name="styl" value="dowolny" checked> Dowolny</label>
-                    <label class="styl"><input type="radio" name="styl" value="pastelowy"> Pastelowy</label>
-                    <label class="styl"><input type="radio" name="styl" value="stonowany"> Stonowany</label>
-                    <label class="styl"><input type="radio" name="styl" value="zywy"> Żywy</label>
-                    <label class="styl"><input type="radio" name="styl" value="ciemny"> Ciemny</label>
+                    <!-- zwykłe radio, tylko kółko schowane i klikalny jest cały kafelek -->
+                    <div class="wybor-stylu">
+                        <label class="styl"><input type="radio" name="styl" value="dowolny" checked><span>Dowolny</span></label>
+                        <label class="styl"><input type="radio" name="styl" value="pastelowy"><span>Pastelowy</span></label>
+                        <label class="styl"><input type="radio" name="styl" value="stonowany"><span>Stonowany</span></label>
+                        <label class="styl"><input type="radio" name="styl" value="zywy"><span>Żywy</span></label>
+                        <label class="styl"><input type="radio" name="styl" value="ciemny"><span>Ciemny</span></label>
+                    </div>
                 </div>
 
-                <div>
+                <div class="komorka">
                     <label class="nazwa-pola" for="temperatura">Temperatura</label>
                     <input type="range" id="temperatura" min="0" max="2" value="1">
                     <div class="opisy-suwaka">
@@ -79,13 +80,13 @@ session_start();
                     </div>
                 </div>
 
-                <button type="submit" class="guzik guzik--glowny">Pokaż 6 palet</button>
+                <button type="submit" class="guzik guzik--glowny">Pokaż 6 palet <span class="strzalka">→</span></button>
 
             </form>
         </div>
     </section>
 
-    <!-- Wyniki wyszukiwania -->
+    <!-- Wyniki: ukryte, dopóki ktoś nie kliknie "Pokaż 6 palet" -->
     <section class="ukryty" id="sekcjaWynikow">
         <div class="srodek">
             <div class="sekcja-wynikow_naglowek">
@@ -97,7 +98,7 @@ session_start();
         </div>
     </section>
 
-    <!-- Popularne teraz -->
+    <!-- Popularne teraz: dane z api/popularne.php -->
     <section class="srodek" id="popularne">
         <h2>Popularne teraz</h2>
         <div class="siatka-palet" id="kontenerPopularnych"></div>
@@ -106,13 +107,17 @@ session_start();
             <button type="button" id="przyciskMniej" class="guzik ukryty">Zobacz mniej palet</button>
         </div>
     </section>
-    
+
     </main>
 
-    <?php include "stopka.php"; ?>
+    <?php include "includes/stopka.php"; ?>
 
-    <?php include "moje_ulubione.php"; ?>
-    <script src="kolory.js"></script>
-    <script src="script.js"></script>
+    <?php include "includes/moje_ulubione.php"; ?>
+    <script src="js/palety/kolory.js"></script>
+    <script src="js/palety/schowek.js"></script>
+    <script src="js/palety/karta.js"></script>
+    <script src="js/palety/generator.js"></script>
+    <script src="js/strony/glowna.js"></script>
+    <script src="js/strony/wyszukiwarka.js"></script>
 </body>
 </html>

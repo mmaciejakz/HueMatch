@@ -8,7 +8,7 @@ if (!isset($_SESSION["uzytkownik_id"]) || !isset($_POST["haslo"])) {
     exit;
 }
 
-require_once "db.php";
+require_once "includes/db.php";
 $idUzytkownika = $_SESSION["uzytkownik_id"];
 
 // 1. Pobieramy z bazy zaszyfrowane hasło użytkownika
@@ -26,7 +26,7 @@ if (!password_verify($_POST["haslo"], $skrotHasla)) {
 }
 
 // 3. Dobre hasło - usuwamy użytkownika.
-//    Jego ulubione palety baza usuwa sama (ON DELETE CASCADE w huematch.sql).
+//    Jego ulubione palety baza usuwa sama (ON DELETE CASCADE w baza/huematch.sql).
 $zapytanie = mysqli_prepare($polaczenie, "DELETE FROM users WHERE id = ?");
 mysqli_stmt_bind_param($zapytanie, "i", $idUzytkownika);
 mysqli_stmt_execute($zapytanie);

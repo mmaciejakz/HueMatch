@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "db.php";
+require_once "includes/db.php";
 
 $komunikat = "";
 $rodzaj_komunikatu = "";
@@ -57,16 +57,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Logowanie - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Logowanie - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="formularz-konto">
 
@@ -109,7 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                         class="<?= $rodzaj_komunikatu === "blad" ? "pole-blad" : "" ?>"
                         required
                     >
-                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                    <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="img/oko.svg" alt="Pokaż lub ukryj hasło"></button>
                 </div>
             </div>
 
@@ -124,6 +119,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         </p>
     </main>
 
-    <script src="haslo.js"></script>
+    <script src="js/wspolne/haslo.js"></script>
 </body>
 </html>

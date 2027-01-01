@@ -1,11 +1,11 @@
 <?php
-// Przekazuje do JavaScriptu listę ulubionych palet zalogowanego użytkownika,
-// żeby było wiadomo, które serduszka mają być pełne.
-// Dołączamy to przed kolory.js na stronach, które pokazują karty palet.
+// Wstawia do strony listę ulubionych palet zalogowanej osoby (MOJE_ULUBIONE),
+// żeby karta.js wiedziała, które serduszka narysować pełne.
+// Niezalogowany dostaje pustą listę. Musi być przed skryptami z kartami.
 $mojeUlubione = [];
 
 if (isset($_SESSION["uzytkownik_id"])) {
-    require_once "db.php";
+    require_once __DIR__ . "/db.php";
 
     $zapytanie = mysqli_prepare($polaczenie, "SELECT colors FROM favorites WHERE user_id = ?");
     mysqli_stmt_bind_param($zapytanie, "i", $_SESSION["uzytkownik_id"]);

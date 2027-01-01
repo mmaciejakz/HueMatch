@@ -1,9 +1,11 @@
 <?php
-// Palety opublikowane przez użytkowników (public = 1), od najnowszej
+// Społeczność: wszystkie opublikowane palety (public = 1), od najnowszej.
+// Dostępne bez logowania.
 session_start();
-require_once "db.php";
+require_once "includes/db.php";
 
-// JOIN dołącza nazwę autora, a COUNT liczy, ile osób polubiło paletę
+// JOIN daje nazwę autora. Polubienia liczymy po samych kolorach, więc identyczne
+// palety mają wspólny licznik
 $wynik = mysqli_query(
     $polaczenie,
     "SELECT my_palettes.name, my_palettes.colors, users.username,
@@ -27,16 +29,11 @@ while ($wiersz = mysqli_fetch_assoc($wynik)) {
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Społeczność - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Społeczność - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <section class="sekcja-popularne">
         <h2>Palety użytkowników</h2>
@@ -48,24 +45,14 @@ while ($wiersz = mysqli_fetch_assoc($wynik)) {
         <div class="siatka-palet" id="kontenerSpolecznosci"></div>
     </section>
 
-    <?php include "moje_ulubione.php"; ?>
-    <script src="kolory.js"></script>
+    <?php include "includes/moje_ulubione.php"; ?>
+    <script src="js/palety/kolory.js"></script>
+    <script src="js/palety/schowek.js"></script>
+    <script src="js/palety/karta.js"></script>
     <script>
-        // palety przekazane z PHP do JavaScriptu
+        // dane z bazy dla js/strony/spolecznosc.js
         const PALETY = <?= json_encode($palety) ?>;
-
-        // zwykła karta palety (kolory.js), a pod nią autor i liczba polubień
-        let html = "";
-        for (let i = 0; i < PALETY.length; i++) {
-            const paleta = PALETY[i];
-            html += `<div>
-                         ${htmlKartyPalety(kodNaKolory(paleta.kolory), paleta.nazwa, false)}
-                         <p class="autor-palety">
-                             od: ${paleta.autor} · ♥ <span data-licznik="${paleta.kolory}">${paleta.polubienia}</span>
-                         </p>
-                     </div>`;
-        }
-        document.getElementById("kontenerSpolecznosci").innerHTML = html;
     </script>
+    <script src="js/strony/spolecznosc.js"></script>
 </body>
 </html>

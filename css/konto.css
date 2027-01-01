@@ -1,0 +1,181 @@
+/* KONTO - logowanie, rejestracja, profil */
+
+/* PROFIL UŻYTKOWNIKA (profil.php) */
+.profil {
+    display: flex;  /* ludzik obok danych */
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 48px;
+}
+
+.profil_zdjecie {
+    flex: none;  /* kółko nie zwęża się na telefonie */
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;  /* kółko */
+    background: var(--tlo-sekcji) url("../img/ludzik.svg") center / 58px no-repeat;
+}
+
+.profil h1 {
+    margin: 0 0 8px;
+}
+
+.profil p {
+    margin: 4px 0;
+    color: var(--tekst-szary);
+    overflow-wrap: anywhere;  /* długi e-mail łamie się na telefonie */
+}
+
+/* usuwanie konta na dole profilu */
+.usun-konto {
+    margin-top: 60px;
+}
+
+.usun-konto summary {
+    list-style: none;
+    width: fit-content;
+    color: var(--tekst-szary);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.usun-konto .formularz-konto {
+    margin: 16px 0 0;
+}
+
+.usun-konto h3 {
+    margin: 0 0 20px;
+    text-align: center;
+}
+
+.przycisk--usun {
+    background: #b3261e;
+    color: var(--bialy);
+}
+
+.przycisk--usun:hover {
+    background: #8c1d17;
+}
+
+/* komunikat o błędzie w formularzach */
+.komunikat-konta.blad {
+    color: var(--blad);
+    font-weight: 600;
+}
+
+/* FORMULARZE LOGOWANIA I REJESTRACJI */
+.formularz-konto {
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 30px;
+    background: var(--tlo-sekcji);
+    border-radius: var(--promien);
+}
+
+.formularz-konto h1 {
+    text-align: center;
+}
+
+.formularz-konto .pole {
+    margin-bottom: 16px;
+}
+
+.formularz-konto input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--obwodka);
+    border-radius: var(--promien-mala);
+    background: var(--tlo-pola);
+    font-size: 1rem;
+}
+
+.formularz-konto .przycisk {
+    width: 100%;
+}
+
+.formularz-konto p {
+    text-align: center;
+}
+
+.formularz-konto a {
+    color: var(--zielony-ciemny);
+    font-weight: 600;
+}
+
+/* Oczko w polu hasła */
+.pole-haslo {
+    position: relative;
+}
+
+.pole-haslo input {
+    padding-right: 48px;  /* miejsce na oczko */
+}
+
+.oczko {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.oczko img {
+    display: block;
+    width: 20px;
+}
+
+/* przeglądarka Edge ma własne oczko - chowamy je, żeby nie było dwóch */
+.pole-haslo input::-ms-reveal {
+    display: none;
+}
+
+/* Wymagania do hasła: czerwone = niespełnione, zielone = spełnione */
+.wymagania {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.85rem;
+}
+
+.wymagania li {
+    color: var(--blad);
+    list-style-type: "✗ ";
+}
+
+.wymagania li.spelnione {
+    color: var(--sukces);
+    list-style-type: "✓ ";
+}
+
+/* Pola logowania z błędem */
+.formularz-konto input.pole-blad {
+    border: 1px solid #e05252;
+    background-color: #fff0f0;
+    animation: podskokBledu 0.35s ease;
+}
+
+/* Delikatny efekt podskoku */
+@keyframes podskokBledu {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    30% {
+        transform: translateY(-5px);
+    }
+    60% {
+        transform: translateY(2px);
+    }
+    80% {
+        transform: translateY(-2px);
+    }
+}
+
+/* Czerwone obramowanie podczas wpisywania */
+.formularz-konto input.pole-blad:focus {
+    outline: none;
+    border-color: #c93636;
+    box-shadow: 0 0 0 3px rgba(224, 82, 82, 0.15);
+}

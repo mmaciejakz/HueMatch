@@ -1,5 +1,6 @@
 <?php
-// Przykładowe palety - uzupełniamy nimi wolne miejsca, gdy polubionych jest za mało.
+// Zapas na "Popularne teraz": przy pustej albo małej bazie sekcja i tak jest pełna.
+// Zapis taki sam jak w bazie (HEX bez "#", po myślniku).
 $przykladowePalety = [
     "1F2A44-3E5C76-E7D7C1-C97B63-8C3B2E",
     "0D3B26-2F6B4F-A8C686-F2E8CF-E0A458",

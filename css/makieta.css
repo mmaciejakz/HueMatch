@@ -1,0 +1,185 @@
+/* MAKIETA - podgląd palety na przykładowej stronie (paleta.php i stworz.php)
+   Kolory --tlo, --tekst, --akcent, --dodatek wpisuje js/palety/makieta.js. */
+
+/* MAKIETA STRONY (paleta.php)
+   Kolory --tlo, --tekst, --akcent, --dodatek wpisuje paleta.js.
+   Poniżej są tylko wartości zapasowe. */
+.makieta-sekcja {
+    margin-top: 48px;
+}
+
+.makieta-sekcja h2 {
+    margin: 0 0 6px;
+}
+
+.makieta-sekcja_opis {
+    margin: 0 0 20px;
+    color: var(--tekst-szary);
+}
+
+.makieta {
+    --tlo: #ffffff;
+    --tekst: #111111;
+    --akcent: #0d3b26;
+    --napis-na-akcencie: #ffffff;
+    --dodatek: #e6e6e6;
+    --napis-na-dodatku: #111111;
+    background: var(--tlo);
+    color: var(--tekst);
+    border: 1px solid var(--obwodka);
+    border-radius: var(--promien);
+    overflow: hidden;
+}
+
+.makieta_pasek {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 18px 32px;
+    border-bottom: 1px solid var(--tekst);
+}
+
+.makieta_logo {
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.makieta_linki {
+    margin-left: auto;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.makieta_przycisk {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid var(--akcent);
+    border-radius: 999px;
+    background: var(--akcent);
+    color: var(--napis-na-akcencie);
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.makieta_przycisk--obrys {
+    margin-left: 8px;
+    border-color: var(--tekst);
+    background: transparent;
+    color: var(--tekst);
+}
+
+.makieta_hero {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 48px 32px;
+}
+
+.makieta_hero h3 {
+    margin: 14px 0 12px;
+    font-size: 2.1rem;
+    line-height: 1.1;
+}
+
+.makieta_hero p {
+    max-width: 380px;
+    margin: 0 0 24px;
+    opacity: 0.8;
+}
+
+.makieta_etykieta {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--akcent);
+    color: var(--napis-na-akcencie);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* "obrazek" z prostych kształtów */
+.makieta_obraz {
+    position: relative;
+    height: 250px;
+    border-radius: var(--promien);
+    background: var(--dodatek);
+    overflow: hidden;
+}
+
+.makieta_kolo {
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: var(--akcent);
+}
+
+.makieta_prostokat {
+    position: absolute;
+    left: 24px;
+    bottom: 24px;
+    width: 50%;
+    height: 38%;
+    border-radius: var(--promien-mala);
+    background: var(--tlo);
+}
+
+.makieta_karty {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 0 32px 40px;
+}
+
+.makieta_karta {
+    padding: 20px;
+    border: 1px solid var(--tekst);
+    border-radius: 12px;
+}
+
+.makieta_karta b {
+    opacity: 0.6;
+}
+
+.makieta_karta h4 {
+    margin: 10px 0 6px;
+    font-size: 1.05rem;
+}
+
+.makieta_karta p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.makieta_karta--wyrozniona {
+    border-color: var(--dodatek);
+    background: var(--dodatek);
+    color: var(--napis-na-dodatku);
+}
+
+.makieta_stopka {
+    padding: 18px 32px;
+    background: var(--tekst);
+    color: var(--tlo);
+    font-size: 0.8rem;
+}
+
+
+/* TELEFON i węższe okno */
+@media (max-width: 860px) {
+
+    .makieta_hero,
+    .makieta_karty {
+        grid-template-columns: 1fr;
+    }
+
+    .makieta_linki {
+        display: none;
+    }
+}

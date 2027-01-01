@@ -8,14 +8,15 @@ function pokazHaslo(id, oczko) {
 
     if (pole.type == "password") {
         pole.type = "text";                     // zwykły tekst - hasło widać
-        obrazek.src = "oko-przekreslone.svg";
+        obrazek.src = "img/oko-przekreslone.svg";
     } else {
         pole.type = "password";                 // kropki - hasła nie widać
-        obrazek.src = "oko.svg";
+        obrazek.src = "img/oko.svg";
     }
 }
+
 // Sprawdza wymagania podczas wpisywania hasła (rejestracja.php).
-// Klasa "spelnione" zmienia kolor z czerwonego na zielony (style.css).
+// Klasa "spelnione" zmienia kolor z czerwonego na zielony (css/konto.css).
 function sprawdzHaslo() {
     const haslo = document.getElementById("haslo").value;
     const dlugosc = document.getElementById("wymaganieDlugosc");

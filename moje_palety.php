@@ -1,5 +1,5 @@
 <?php
-// Palety stworzone przez zalogowanego użytkownika
+// Własne palety zalogowanej osoby: lista, publikowanie i usuwanie
 session_start();
 
 if (!isset($_SESSION["uzytkownik_id"])) {
@@ -7,10 +7,10 @@ if (!isset($_SESSION["uzytkownik_id"])) {
     exit;
 }
 
-require_once "db.php";
+require_once "includes/db.php";
 $idUzytkownika = $_SESSION["uzytkownik_id"];
 
-// 1. Kliknięto "Usuń" przy palecie (user_id pilnuje, żeby nikt nie usunął cudzej)
+// 1. "Usuń". Warunek na user_id: podmieniając id w formularzu nie skasujesz cudzej
 if (isset($_POST["usun"])) {
     $zapytanie = mysqli_prepare($polaczenie, "DELETE FROM my_palettes WHERE id = ? AND user_id = ?");
     mysqli_stmt_bind_param($zapytanie, "ii", $_POST["usun"], $idUzytkownika);
@@ -21,7 +21,7 @@ if (isset($_POST["usun"])) {
     exit;
 }
 
-// 2. Kliknięto "Opublikuj" albo "Cofnij publikację": zamieniamy 0 na 1 albo 1 na 0
+// 2. "Opublikuj" / "Cofnij" to jedno zapytanie: 1 - public robi z 0 jedynkę i odwrotnie
 if (isset($_POST["publikuj"])) {
     $zapytanie = mysqli_prepare($polaczenie, "UPDATE my_palettes SET public = 1 - public WHERE id = ? AND user_id = ?");
     mysqli_stmt_bind_param($zapytanie, "ii", $_POST["publikuj"], $idUzytkownika);
@@ -32,7 +32,7 @@ if (isset($_POST["publikuj"])) {
     exit;
 }
 
-// 3. Pobieramy palety użytkownika, od najnowszej
+// 3. Lista, od najnowszej. Nazwę wpisał użytkownik, stąd htmlspecialchars
 $zapytanie = mysqli_prepare($polaczenie, "SELECT id, name, colors, public FROM my_palettes WHERE user_id = ? ORDER BY id DESC");
 mysqli_stmt_bind_param($zapytanie, "i", $idUzytkownika);
 mysqli_stmt_execute($zapytanie);
@@ -47,16 +47,11 @@ mysqli_stmt_close($zapytanie);
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moje palety - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Moje palety - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="widok-palety">
         <div class="sekcja-wynikow_naglowek">
@@ -71,37 +66,14 @@ mysqli_stmt_close($zapytanie);
         <div class="siatka-palet" id="kontenerMoich"></div>
     </main>
 
-    <?php include "moje_ulubione.php"; ?>
-    <script src="kolory.js"></script>
+    <?php include "includes/moje_ulubione.php"; ?>
+    <script src="js/palety/kolory.js"></script>
+    <script src="js/palety/schowek.js"></script>
+    <script src="js/palety/karta.js"></script>
     <script>
-        // palety użytkownika przekazane z PHP do JavaScriptu
+        // dane z bazy dla js/strony/moje_palety.js
         const MOJE_PALETY = <?= json_encode($palety) ?>;
-
-        // zwykła karta palety (kolory.js), a pod nią przyciski
-        let html = "";
-        for (let i = 0; i < MOJE_PALETY.length; i++) {
-            const paleta = MOJE_PALETY[i];
-
-            let napis = "Opublikuj";
-            if (paleta.publiczna == 1) {
-                napis = "Cofnij publikację";
-            }
-
-            html += `<div>
-                         ${htmlKartyPalety(kodNaKolory(paleta.kolory), paleta.nazwa, false)}
-                         <div class="przyciski-palety">
-                             <form method="POST" action="moje_palety.php">
-                                 <input type="hidden" name="publikuj" value="${paleta.id}">
-                                 <button type="submit" class="przycisk przycisk--tekstowy">${napis}</button>
-                             </form>
-                             <form method="POST" action="moje_palety.php" onsubmit="return confirm('Usunąć tę paletę?')">
-                                 <input type="hidden" name="usun" value="${paleta.id}">
-                                 <button type="submit" class="przycisk przycisk--tekstowy">Usuń</button>
-                             </form>
-                         </div>
-                     </div>`;
-        }
-        document.getElementById("kontenerMoich").innerHTML = html;
     </script>
+    <script src="js/strony/moje_palety.js"></script>
 </body>
 </html>

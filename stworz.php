@@ -1,5 +1,6 @@
 <?php
-// Kreator: użytkownik wybiera kolory, nadaje nazwę i zapisuje własną paletę
+// Kreator własnej palety, tylko dla zalogowanych.
+// Podgląd na żywo robi js/strony/stworz.js, a PHP sprawdza i zapisuje.
 session_start();
 
 if (!isset($_SESSION["uzytkownik_id"])) {
@@ -9,7 +10,7 @@ if (!isset($_SESSION["uzytkownik_id"])) {
 
 $komunikat = "";
 
-// Kliknięto "Zapisz paletę"
+// zapis. Sprawdzamy wszystko jeszcze raz, bo ograniczenia z HTML da się obejść
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $nazwa = trim($_POST["nazwa"] ?? "");
     $kod = $_POST["kolory"] ?? "";      // np. 1F2A44-3E5C76, składa to stworz.js
@@ -21,7 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     } elseif (!preg_match('/^[0-9A-F]{6}(-[0-9A-F]{6}){1,4}$/', $kod)) {
         $komunikat = "Paleta musi mieć od 2 do 5 kolorów.";
     } else {
-        require_once "db.php";
+        require_once "includes/db.php";
         $zapytanie = mysqli_prepare($polaczenie, "INSERT INTO my_palettes (user_id, name, colors) VALUES (?, ?, ?)");
         mysqli_stmt_bind_param($zapytanie, "iss", $_SESSION["uzytkownik_id"], $nazwa, $kod);
         mysqli_stmt_execute($zapytanie);
@@ -32,22 +33,17 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// kolory, od których zaczyna użytkownik
+// kolory na start, żeby podgląd od razu coś pokazywał
 $kolory = ["#1f2a44", "#3e5c76", "#e7d7c1", "#c97b63", "#8c3b2e"];
 ?>
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stwórz paletę - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Stwórz paletę - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="widok-palety">
         <h1>Stwórz własną paletę</h1>
@@ -56,7 +52,7 @@ $kolory = ["#1f2a44", "#3e5c76", "#e7d7c1", "#c97b63", "#8c3b2e"];
             <p class="komunikat-konta blad"><?= $komunikat ?></p>
         <?php endif; ?>
 
-        <!-- każda zmiana w formularzu uruchamia pokazPalete() ze stworz.js -->
+        <!-- oninput na całym formularzu = jedna obsługa dla wszystkich pól -->
         <form method="POST" action="stworz.php" oninput="pokazPalete()">
             <div class="kreator_pola">
                 <div class="pole">
@@ -71,7 +67,7 @@ $kolory = ["#1f2a44", "#3e5c76", "#e7d7c1", "#c97b63", "#8c3b2e"];
                 </div>
             </div>
 
-            <!-- 5 próbników; te ponad wybraną liczbę chowa stworz.js -->
+            <!-- zawsze 5 próbników, nadmiarowe chowa stworz.js -->
             <div class="kreator_kolory">
                 <?php for ($i = 0; $i < 5; $i++): ?>
                     <label class="kreator_kolor" id="pole<?= $i ?>">
@@ -81,17 +77,17 @@ $kolory = ["#1f2a44", "#3e5c76", "#e7d7c1", "#c97b63", "#8c3b2e"];
                 <?php endfor; ?>
             </div>
 
-            <!-- tu stworz.js wpisuje kod całej palety, żeby wysłać go do PHP -->
+            <!-- ukryte pole: stworz.js wpisuje tu całą paletę jako jeden napis dla PHP -->
             <input type="hidden" id="kodPalety" name="kolory">
 
             <button type="submit" class="przycisk przycisk--glowny">Zapisz paletę</button>
         </form>
 
-        <?php include "makieta.php"; ?>
+        <?php include "includes/makieta.php"; ?>
     </main>
 
-    <script src="kolory.js"></script>
-    <script src="makieta.js"></script>
-    <script src="stworz.js"></script>
+    <script src="js/palety/kolory.js"></script>
+    <script src="js/palety/makieta.js"></script>
+    <script src="js/strony/stworz.js"></script>
 </body>
 </html>

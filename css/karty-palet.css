@@ -1,0 +1,153 @@
+/* KARTY PALET - ta sama karta na stronie głównej, w ulubionych, społeczności i profilu */
+
+.sekcja-wynikow_naglowek {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.sekcja-wynikow_naglowek h2 {
+    margin: 0;
+}
+
+/* Pigułki przypominające dokładne filtry, o jakie poprosił użytkownik */
+.pigulki-filtrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.pigulka-filtra {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--tlo-karty);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+.pigulka-filtra_kropka {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.siatka-palet {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.karta-palety {
+    background: var(--tlo-karty);
+    border-radius: var(--promien);
+    overflow: hidden;
+}
+
+.karta-palety_kolory {
+    position: relative;  /* serduszko ustawia się względem tego pola */
+    display: flex;
+    height: 130px;
+}
+
+/* ROZSUWANIE KOLORÓW: każdy kolor zajmuje 1 część szerokości (flex: 1),
+   a kolor pod myszką 3 części - przez to pozostałe same się zwężają */
+.karta-palety_swatch {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex 0.35s ease;
+}
+
+.karta-palety_swatch:hover {
+    flex: 3;
+}
+
+/* kod HEX widać dopiero po najechaniu na kolor (kolor napisu ustawia kolory.js) */
+.karta-palety_hex {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.karta-palety_swatch:hover .karta-palety_hex {
+    opacity: 1;
+}
+
+/* plakietka "Twój kolor" na pierwszym kolorze */
+.karta-palety_tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #111114;
+    white-space: nowrap;
+}
+
+/* serduszko w prawym górnym rogu karty */
+.serduszko {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 7px;
+    border: none;
+    border-radius: 50%;
+    background: var(--bialy);
+    cursor: pointer;
+}
+
+.serduszko img {
+    display: block;
+    width: 18px;
+}
+
+/* dolny pasek karty: link do podstrony palety */
+.karta-palety_info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    color: var(--tekst-szary);
+    text-decoration: none;
+}
+
+.karta-palety_otworz {
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--tekst-ciemny);
+}
+
+.karta-palety_info:hover .karta-palety_otworz {
+    color: var(--zielony-ciemny);
+    text-decoration: underline;
+}
+
+
+/* ekran dotykowy - nie ma myszki */
+@media (hover: none) {
+
+    .karta-palety_hex {
+        opacity: 1;
+        font-size: 0.6rem;
+    }
+}

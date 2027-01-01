@@ -7,7 +7,7 @@ if (!isset($_SESSION["uzytkownik_id"])) {
     exit;
 }
 
-require_once "db.php";
+require_once "includes/db.php";
 $idUzytkownika = $_SESSION["uzytkownik_id"];
 
 // 1. Pobieramy e-mail i datę założenia konta
@@ -41,16 +41,11 @@ $zleHaslo = isset($_GET["zle_haslo"]);
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mój profil - HueMatch</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Darker+Grotesque:wght@900&display=swap">
-    <link rel="stylesheet" href="style-nowy.css">
+    <?php $tytul = "Mój profil - HueMatch"; include "includes/head.php"; ?>
 </head>
 <body>
 
-    <?php include "naglowek.php"; ?>
+    <?php include "includes/naglowek.php"; ?>
 
     <main class="widok-palety">
 
@@ -97,7 +92,7 @@ $zleHaslo = isset($_GET["zle_haslo"]);
                     <label for="haslo">Wpisz hasło, żeby potwierdzić</label>
                     <div class="pole-haslo">
                         <input type="password" id="haslo" name="haslo" autocomplete="current-password" required>
-                        <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="oko.svg" alt="Pokaż lub ukryj hasło"></button>
+                        <button type="button" class="oczko" onclick="pokazHaslo('haslo', this)" title="Pokaż lub ukryj hasło"><img src="img/oko.svg" alt="Pokaż lub ukryj hasło"></button>
                     </div>
                 </div>
 
@@ -106,20 +101,15 @@ $zleHaslo = isset($_GET["zle_haslo"]);
         </details>
     </main>
 
-    <script src="haslo.js"></script>
-    <?php include "moje_ulubione.php"; ?>
-    <script src="kolory.js"></script>
+    <script src="js/wspolne/haslo.js"></script>
+    <?php include "includes/moje_ulubione.php"; ?>
+    <script src="js/palety/kolory.js"></script>
+    <script src="js/palety/schowek.js"></script>
+    <script src="js/palety/karta.js"></script>
     <script>
-        // kody palet przekazane z PHP do JavaScriptu
+        // dane z bazy dla js/strony/profil.js
         const PALETY = <?= json_encode($ostatniePalety) ?>;
-
-        // karty rysujemy tą samą funkcją co na innych stronach (kolory.js)
-        let html = "";
-        for (let i = 0; i < PALETY.length; i++) {
-            const kolory = kodNaKolory(PALETY[i]);
-            html += htmlKartyPalety(kolory, slowoKolory(kolory.length), false);
-        }
-        document.getElementById("kontenerPalet").innerHTML = html;
     </script>
+    <script src="js/strony/profil.js"></script>
 </body>
 </html>
